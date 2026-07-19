@@ -13,6 +13,7 @@ import { ScheduledRetryPanel } from "@/components/distributions/scheduled-retry-
 import { ExecuteScheduledChunksPanel } from "@/components/distributions/execute-scheduled-chunks-panel";
 import { ExecutePanel } from "@/components/distributions/execute-panel";
 import { ReconcileTransactionPanel } from "@/components/distributions/reconcile-transaction-panel";
+import { ResetDistributionButton } from "@/components/distributions/reset-distribution-button";
 import { isAddress, type Address } from "viem";
 import { formatAmountWithSymbol } from "@/lib/recipients/format";
 import { truncateAddress } from "@/lib/format";
@@ -111,28 +112,8 @@ export default async function DistributionDetailPage({
               Duplicate as template
             </Link>
           ) : null}
-          {["submitted", "partially_completed", "failed"].includes(dist.status) ? (
-            <button
-              onClick={async () => {
-                if (!confirm("Reset to draft? This allows re-executing.")) return;
-                try {
-                  const res = await fetch(`/api/distributions/${dist.id}/reset`, {
-                    method: "POST",
-                    credentials: "same-origin",
-                  });
-                  if (res.ok) {
-                    window.location.reload();
-                  } else {
-                    alert("Failed to reset");
-                  }
-                } catch (e) {
-                  alert(`Error: ${e instanceof Error ? e.message : String(e)}`);
-                }
-              }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-surface"
-            >
-              Reset to draft
-            </button>
+          {dist.status === "failed" && summary.paid === 0 ? (
+            <ResetDistributionButton distributionId={dist.id} />
           ) : null}
           <StatusBadge status={dist.status} count={failedCount} />
         </div>
