@@ -28,7 +28,13 @@
         background: var(--soft);
         color: var(--ink);
         font-family:
-          Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Geist,
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
           sans-serif;
       }
 
@@ -194,7 +200,17 @@
         ctx.font = `${weight} ${size}px ${mono ? "ui-monospace, SFMono-Regular, Menlo, monospace" : "Geist, Inter, ui-sans-serif, system-ui, sans-serif"}`;
       }
 
-      function text(str, x, y, size, color = C.ink, weight = 620, align = "left", alpha = 1, mono = false) {
+      function text(
+        str,
+        x,
+        y,
+        size,
+        color = C.ink,
+        weight = 620,
+        align = "left",
+        alpha = 1,
+        mono = false,
+      ) {
         ctx.save();
         ctx.globalAlpha *= alpha;
         ctx.fillStyle = color;
@@ -257,7 +273,9 @@
         ctx.translate(x, y);
         ctx.scale(size / 128, size / 128);
         ctx.fillStyle = color;
-        const p = new Path2D("M35 32 H62 A32 32 0 0 1 62 96 H35 Z M49 46 H60 A18 18 0 0 1 60 82 H49 Z");
+        const p = new Path2D(
+          "M35 32 H62 A32 32 0 0 1 62 96 H35 Z M49 46 H60 A18 18 0 0 1 60 82 H49 Z",
+        );
         ctx.fill(p, "evenodd");
         fillRound(50, 52, 18, 4.4, 2.2, color);
         fillRound(50, 61.8, 24, 4.4, 2.2, color);
@@ -269,10 +287,32 @@
         const x = row.x + Math.sin(progress * 10 + row.seed) * 18 * chaos;
         const y = row.y + Math.cos(progress * 8 + row.seed) * 22 * chaos;
         fillRound(x, y, 690, 86, 24, "rgba(255,255,255,0.82)", C.border, 0.72);
-        text(`0x${(row.seed * 92821).toString(16).padStart(8, "0")}...${(row.seed * 1777).toString(16).padStart(4, "0")}`, x + 34, y + 54, 30, C.muted, 520, "left", 0.9, true);
-        text(`${row.amount.toLocaleString()} USDC`, x + 650, y + 54, 30, C.ink, 620, "right", 0.9, true);
-        if (index % 5 === 0) text("copy", x + 32, y - 16, 24, C.primaryStrong, 620, "left", progress * 0.8);
-        if (index % 7 === 0) text("paste", x + 530, y + 126, 24, C.warning, 620, "left", progress * 0.7);
+        text(
+          `0x${(row.seed * 92821).toString(16).padStart(8, "0")}...${(row.seed * 1777).toString(16).padStart(4, "0")}`,
+          x + 34,
+          y + 54,
+          30,
+          C.muted,
+          520,
+          "left",
+          0.9,
+          true,
+        );
+        text(
+          `${row.amount.toLocaleString()} USDC`,
+          x + 650,
+          y + 54,
+          30,
+          C.ink,
+          620,
+          "right",
+          0.9,
+          true,
+        );
+        if (index % 5 === 0)
+          text("copy", x + 32, y - 16, 24, C.primaryStrong, 620, "left", progress * 0.8);
+        if (index % 7 === 0)
+          text("paste", x + 530, y + 126, 24, C.warning, 620, "left", progress * 0.7);
       }
 
       function dashboard(x, y, w, h, progress, mode = "hero") {
@@ -289,7 +329,16 @@
         const tabs = ["Create", "Recipients", "Schedule", "Review", "Execute"];
         tabs.forEach((tab, i) => {
           const active = mode === "hero" ? i <= Math.floor(progress * 4.9) : i === 4;
-          fillRound(390 + i * 205, 34, 166, 50, 18, active ? C.soft : "#fff", active ? C.border : "transparent", 0.95);
+          fillRound(
+            390 + i * 205,
+            34,
+            166,
+            50,
+            18,
+            active ? C.soft : "#fff",
+            active ? C.border : "transparent",
+            0.95,
+          );
           text(tab, 473 + i * 205, 68, 22, active ? C.primaryStrong : C.muted, 620, "center");
         });
         fillRound(w - 330, 34, 244, 50, 18, C.primary, null);
@@ -310,11 +359,39 @@
         rows.slice(0, 8).forEach((r, i) => {
           const yy = 292 + i * 56;
           fillRound(602, yy, w - 720, 42, 16, i % 2 ? "#fff" : C.soft, null);
-          text(`0x${(900000 + i * 42111).toString(16)}...${(4000 + i * 39).toString(16)}`, 628, yy + 29, 21, C.muted, 500, "left", 1, true);
-          text(`${r.amount.toLocaleString()} USDC`, w - 330, yy + 29, 21, C.ink, 620, "right", 1, true);
+          text(
+            `0x${(900000 + i * 42111).toString(16)}...${(4000 + i * 39).toString(16)}`,
+            628,
+            yy + 29,
+            21,
+            C.muted,
+            500,
+            "left",
+            1,
+            true,
+          );
+          text(
+            `${r.amount.toLocaleString()} USDC`,
+            w - 330,
+            yy + 29,
+            21,
+            C.ink,
+            620,
+            "right",
+            1,
+            true,
+          );
           const done = mode === "execute" && progress > i / 8;
           fillRound(w - 270, yy + 8, 120, 28, 14, done ? "#E8F7EF" : C.soft, null);
-          text(done ? "Paid" : "Ready", w - 210, yy + 29, 17, done ? C.success : C.muted, 650, "center");
+          text(
+            done ? "Paid" : "Ready",
+            w - 210,
+            yy + 29,
+            17,
+            done ? C.success : C.muted,
+            650,
+            "center",
+          );
         });
         const p = mode === "execute" ? clamp(progress) : 0.72;
         fillRound(602, 700, w - 720, 34, 17, C.soft, null);
@@ -326,7 +403,14 @@
       function statCard(x, y, label, value, suffix, p) {
         fillRound(x, y, 520, 260, 32, "#fff", C.border, 0.96);
         text(label, x + 42, y + 72, 28, C.muted, 560);
-        text(`${Math.round(value * ease(p)).toLocaleString()}${suffix}`, x + 42, y + 168, 70, C.ink, 680);
+        text(
+          `${Math.round(value * ease(p)).toLocaleString()}${suffix}`,
+          x + 42,
+          y + 168,
+          70,
+          C.ink,
+          680,
+        );
       }
 
       function sceneOne(time) {
@@ -361,8 +445,26 @@
             ctx.stroke();
           }
         }
-        text("Yet that's how most teams still operate.", 1920, 520, 104, C.ink, 690, "center", alphaFor(time, 1));
-        text("Slow. Repetitive. Painful.", 1920, 1280, 54, C.muted, 560, "center", alphaFor(time, 1));
+        text(
+          "Yet that's how most teams still operate.",
+          1920,
+          520,
+          104,
+          C.ink,
+          690,
+          "center",
+          alphaFor(time, 1),
+        );
+        text(
+          "Slow. Repetitive. Painful.",
+          1920,
+          1280,
+          54,
+          C.muted,
+          560,
+          "center",
+          alphaFor(time, 1),
+        );
       }
 
       function sceneThree(time) {
@@ -377,7 +479,16 @@
         ctx.fillRect(0, 0, W, H);
         logo(1772, 645 - 40 * (1 - ease(p)), 296, C.primary, alphaFor(time, 2));
         text("Distro", 1920, 1115, 156, C.ink, 720, "center", alphaFor(time, 2));
-        text("Onchain Distribution Engine", 1920, 1214, 50, C.primaryStrong, 620, "center", alphaFor(time, 2));
+        text(
+          "Onchain Distribution Engine",
+          1920,
+          1214,
+          50,
+          C.primaryStrong,
+          620,
+          "center",
+          alphaFor(time, 2),
+        );
       }
 
       function sceneFour(time) {
@@ -396,21 +507,62 @@
       function sceneFive(time) {
         const p = sceneProgress(time, 4);
         mesh(time, 0.85);
-        text("Create once. Distribute at scale.", 1920, 320, 86, C.ink, 680, "center", alphaFor(time, 4));
-        const steps = ["Create Distribution", "Upload CSV", "Choose Token", "Schedule", "Approve", "Done"];
+        text(
+          "Create once. Distribute at scale.",
+          1920,
+          320,
+          86,
+          C.ink,
+          680,
+          "center",
+          alphaFor(time, 4),
+        );
+        const steps = [
+          "Create Distribution",
+          "Upload CSV",
+          "Choose Token",
+          "Schedule",
+          "Approve",
+          "Done",
+        ];
         steps.forEach((step, i) => {
           const local = clamp((p * 6.4 - i) / 0.8);
           const x = 585 + i * 540;
           const y = 1040 + Math.sin(i) * 90;
-          fillRound(x - 185, y - 90, 370, 180, 38, local > 0.05 ? "#fff" : "rgba(255,255,255,0.48)", C.border, alphaFor(time, 4));
+          fillRound(
+            x - 185,
+            y - 90,
+            370,
+            180,
+            38,
+            local > 0.05 ? "#fff" : "rgba(255,255,255,0.48)",
+            C.border,
+            alphaFor(time, 4),
+          );
           logo(x - 150, y - 30, 60, local > 0.8 ? C.primary : C.muted, alphaFor(time, 4));
-          text(step, x + 28, y + 12, 30, local > 0.8 ? C.ink : C.muted, 640, "left", alphaFor(time, 4));
+          text(
+            step,
+            x + 28,
+            y + 12,
+            30,
+            local > 0.8 ? C.ink : C.muted,
+            640,
+            "left",
+            alphaFor(time, 4),
+          );
           if (i < steps.length - 1) {
             ctx.strokeStyle = `rgba(109,94,247,${0.55 * ease(local) * alphaFor(time, 4)})`;
             ctx.lineWidth = 8;
             ctx.beginPath();
             ctx.moveTo(x + 210, y);
-            ctx.bezierCurveTo(x + 330, y, x + 345, 1040 + Math.sin(i + 1) * 90, x + 350, 1040 + Math.sin(i + 1) * 90);
+            ctx.bezierCurveTo(
+              x + 330,
+              y,
+              x + 345,
+              1040 + Math.sin(i + 1) * 90,
+              x + 350,
+              1040 + Math.sin(i + 1) * 90,
+            );
             ctx.stroke();
           }
         });
@@ -448,14 +600,40 @@
         mesh(time, 0.9);
         dashboard(615, 485, 2610, 1190, ease(p), "execute");
         text("Verified on Monad.", 1920, 320, 92, C.ink, 690, "center", alphaFor(time, 6));
-        text("Every recipient. Every payment. Every hash.", 1920, 430, 42, C.muted, 560, "center", alphaFor(time, 6));
+        text(
+          "Every recipient. Every payment. Every hash.",
+          1920,
+          430,
+          42,
+          C.muted,
+          560,
+          "center",
+          alphaFor(time, 6),
+        );
       }
 
       function sceneEight(time) {
         const p = sceneProgress(time, 7);
         mesh(time, 1);
-        text("Built for the teams moving value.", 1920, 360, 88, C.ink, 690, "center", alphaFor(time, 7));
-        const items = ["Payroll", "Airdrops", "Grants", "Community Rewards", "DAO Compensation", "Creator Revenue", "Hackathon Prizes"];
+        text(
+          "Built for the teams moving value.",
+          1920,
+          360,
+          88,
+          C.ink,
+          690,
+          "center",
+          alphaFor(time, 7),
+        );
+        const items = [
+          "Payroll",
+          "Airdrops",
+          "Grants",
+          "Community Rewards",
+          "DAO Compensation",
+          "Creator Revenue",
+          "Hackathon Prizes",
+        ];
         items.forEach((item, i) => {
           const col = i % 3;
           const row = Math.floor(i / 3);
@@ -472,7 +650,16 @@
         mesh(time, 1.35);
         const words = ["Fast.", "Cheap.", "Scalable."];
         words.forEach((word, i) => {
-          text(word, 920 + i * 610, 850, 94, C.ink, 690, "center", alphaFor(time, 8) * ease(clamp((p * 4 - i) / 0.7)));
+          text(
+            word,
+            920 + i * 610,
+            850,
+            94,
+            C.ink,
+            690,
+            "center",
+            alphaFor(time, 8) * ease(clamp((p * 4 - i) / 0.7)),
+          );
         });
         fillRound(1380, 1030, 1080, 190, 56, "#fff", C.border, alphaFor(time, 8));
         text("Built on Monad", 1920, 1150, 78, C.primaryStrong, 700, "center", alphaFor(time, 8));
@@ -483,9 +670,27 @@
         mesh(time, 1.15);
         logo(1760, 520, 320, C.primary, alphaFor(time, 9));
         text("Distro", 1920, 1035, 164, C.ink, 730, "center", alphaFor(time, 9));
-        text("The Infrastructure Behind Modern Onchain Distribution.", 1920, 1165, 56, C.ink, 610, "center", alphaFor(time, 9));
+        text(
+          "The Infrastructure Behind Modern Onchain Distribution.",
+          1920,
+          1165,
+          56,
+          C.ink,
+          610,
+          "center",
+          alphaFor(time, 9),
+        );
         fillRound(1508, 1308, 824, 104, 28, C.primary, null, alphaFor(time, 9) * ease(p));
-        text("Start distributing smarter.", 1920, 1375, 38, "#fff", 660, "center", alphaFor(time, 9) * ease(p));
+        text(
+          "Start distributing smarter.",
+          1920,
+          1375,
+          38,
+          "#fff",
+          660,
+          "center",
+          alphaFor(time, 9) * ease(p),
+        );
       }
 
       function drawFrame(time) {
@@ -557,7 +762,9 @@
           ac,
           start() {
             ac.resume();
-            oscillators.forEach(({ gain }, i) => gain.gain.setTargetAtTime(0.026 + i * 0.003, ac.currentTime, 0.12));
+            oscillators.forEach(({ gain }, i) =>
+              gain.gain.setTargetAtTime(0.026 + i * 0.003, ac.currentTime, 0.12),
+            );
             const now = ac.currentTime;
             for (let s = 1; s < sceneTimes.length - 1; s++) {
               const t = now + sceneTimes[s];
@@ -623,7 +830,10 @@
         quality.dispatchEvent(new Event("change"));
         const canvasStream = canvas.captureStream(FPS);
         const audioStream = ensureAudio().stream;
-        const stream = new MediaStream([...canvasStream.getVideoTracks(), ...audioStream.getAudioTracks()]);
+        const stream = new MediaStream([
+          ...canvasStream.getVideoTracks(),
+          ...audioStream.getAudioTracks(),
+        ]);
         chunks = [];
         const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
           ? "video/webm;codecs=vp9,opus"
@@ -652,10 +862,13 @@
         recorder.start(1000);
         recordButton.textContent = "Stop recording";
         statusText.textContent = "Recording full 4K trailer...";
-        setTimeout(() => {
-          if (recorder?.state === "recording") recorder.stop();
-          pause();
-        }, (DURATION + 0.5) * 1000);
+        setTimeout(
+          () => {
+            if (recorder?.state === "recording") recorder.stop();
+            pause();
+          },
+          (DURATION + 0.5) * 1000,
+        );
       });
 
       applyCanvasTransform();
