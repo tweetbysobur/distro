@@ -175,17 +175,10 @@ export async function* executeDistribution(
 
     let receipt;
     try {
-      console.log(`[Multisend] Waiting for receipt on chain ${chainId} for tx ${txHash}`);
       receipt = await waitForTransactionReceipt(config, {
         chainId,
         hash: txHash,
         timeout: 60_000, // 60 seconds to account for Monad block time
-      });
-      console.log(`[Multisend] Receipt received:`, {
-        blockNumber: receipt.blockNumber,
-        gasUsed: receipt.gasUsed?.toString(),
-        status: receipt.status,
-        logs: receipt.logs.length,
       });
     } catch (error) {
       console.error(`[Multisend] waitForTransactionReceipt failed:`, error);
@@ -209,7 +202,6 @@ export async function* executeDistribution(
         logs: receipt.logs,
         eventName: ["Paid", "PaymentFailed"],
       });
-      console.log(`[Multisend] Parsed ${logs.length} events from receipt:`, logs);
     } catch (error) {
       console.error(`[Multisend] parseEventLogs failed:`, error);
       throw new Error(
@@ -225,9 +217,6 @@ export async function* executeDistribution(
     }));
 
     const paid = payments.filter((p) => p.status === "paid");
-    console.log(
-      `[Multisend] Results: ${paid.length} paid, ${payments.length - paid.length} failed`,
-    );
 
     const result: BatchResult = {
       batchIndex: batch.index,

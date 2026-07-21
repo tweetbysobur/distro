@@ -32,10 +32,6 @@ async function persistBatch(distributionId: string, r: BatchResult): Promise<voi
         batchIndex: r.batchIndex,
         txHash: r.txHash,
       };
-      console.log(
-        `[ExecutePanel] Persisting batch ${r.batchIndex} (attempt ${attempt + 1}/${maxRetries}) to /api/distributions/${distributionId}/results`,
-        { payload, txHashLength: r.txHash.length, isValidHex: /^0x[0-9a-fA-F]+$/.test(r.txHash) },
-      );
       const response = await fetch(`/api/distributions/${distributionId}/results`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -53,7 +49,7 @@ async function persistBatch(distributionId: string, r: BatchResult): Promise<voi
         // 409 (conflict) means the batch already exists, which is fine
         // 401/403 are auth issues that won't retry
         if (response.status === 409) {
-          console.log(`[ExecutePanel] Batch already recorded (409), treating as success`);
+          // Already recorded — a double-post is a success, not a failure.
           return;
         }
         if (response.status === 401 || response.status === 403) {
@@ -63,9 +59,6 @@ async function persistBatch(distributionId: string, r: BatchResult): Promise<voi
         // For 400s and 5xx errors, wait before retrying (RPC lag)
         if (attempt < maxRetries - 1) {
           const delayMs = 1000 * Math.pow(2, attempt); // exponential backoff: 1s, 2s, 4s, 8s
-          console.log(
-            `[ExecutePanel] Retrying in ${delayMs}ms (RPC may not have indexed events yet)`,
-          );
           await new Promise((resolve) => setTimeout(resolve, delayMs));
           continue;
         }
@@ -76,14 +69,12 @@ async function persistBatch(distributionId: string, r: BatchResult): Promise<voi
         break;
       }
 
-      console.log(`[ExecutePanel] Batch ${r.batchIndex} persisted successfully`);
       forgetPendingTx(distributionId, r.batchIndex);
       return;
     } catch (e) {
       lastError = e instanceof Error ? e : new Error(String(e));
       if (attempt < maxRetries - 1) {
         const delayMs = 1000 * Math.pow(2, attempt);
-        console.log(`[ExecutePanel] Retrying in ${delayMs}ms after error:`, lastError.message);
         await new Promise((resolve) => setTimeout(resolve, delayMs));
       }
     }
