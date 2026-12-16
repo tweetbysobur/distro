@@ -1,6 +1,6 @@
 # Audit scope — Distribution / DistributionFactory
 
-> Prepared for handoff to an external auditor or contest platform (Code4rena, Sherlock, Cantina, or a direct firm engagement). Nothing here has been audited yet — this document exists to make that engagement fast to scope, not to substitute for it. Mainnet deployment is blocked until a real audit completes; see [CLAUDE.md](../CLAUDE.md).
+> Prepared for handoff to an external auditor or contest platform (Code4rena, Sherlock, Cantina, or a direct firm engagement). Nothing here has been audited yet — this document exists to make that engagement fast to scope, not to substitute for it. Mainnet deployment is blocked until a real audit completes; see [AGENTS.md](../AGENTS.md).
 
 ## What's in scope
 

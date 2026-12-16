@@ -6,7 +6,7 @@ import { NATIVE_SENTINEL, type RegistryToken } from "./types";
  *
  * PROVENANCE — read before touching this file.
  * Every address below comes from the monskills `addresses` skill's canonical
- * Monad-mainnet table (the source CLAUDE.md mandates). None were invented, and
+ * Monad-mainnet table (the source AGENTS.md mandates). None were invented, and
  * none may be added from memory: a wrong token address in a payroll product
  * means users approve and send to the wrong contract.
  *
@@ -84,7 +84,7 @@ export function getSupportedTokens(chainId: number): RegistryToken[] {
   // Mainnet has a curated, on-chain-verified list. Testnet deliberately has
   // none: its token addresses are unrelated to mainnet's, and shipping an
   // unverified testnet list is exactly the "invented address" failure mode
-  // CLAUDE.md forbids. On staging, paste the token address instead.
+  // AGENTS.md forbids. On staging, paste the token address instead.
   return chainId === MONAD_MAINNET_CHAIN_ID ? MONAD_MAINNET_TOKENS : [];
 }
 

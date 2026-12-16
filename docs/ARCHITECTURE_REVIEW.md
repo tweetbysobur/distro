@@ -146,7 +146,7 @@ This materially weakens the case for ever adding an allowance-based mode.
 
 ## 🟠 H4 — Monad async execution vs. the create → fund → execute flow
 
-Monad decouples consensus from execution with a ~3-block delayed state view, and newly funded accounts need ~1.2s before they can transact ([monskills `concepts`](../CLAUDE.md)).
+Monad decouples consensus from execution with a ~3-block delayed state view, and newly funded accounts need ~1.2s before they can transact ([monskills `concepts`](../AGENTS.md)).
 
 The "Execute now" path does `createDistribution` → `fund` → `executeChunk` back-to-back. Reading state (e.g. confirming the escrow is funded) against a delayed view can make the UI show a stale "unfunded" escrow, or an eager keeper can fire `executeChunk` against a not-yet-visible balance and record spurious failures — which C2's griefing analysis shows is expensive to undo.
 

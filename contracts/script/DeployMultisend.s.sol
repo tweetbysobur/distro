@@ -6,7 +6,7 @@ import { Multisend } from "../src/Multisend.sol";
 
 /// @notice Deploys `Multisend`.
 ///
-/// @dev **On the Safe-multisig rule.** CLAUDE.md requires deployments to go
+/// @dev **On the Safe-multisig rule.** AGENTS.md requires deployments to go
 /// through a Safe multisig rather than a bare EOA. That rule exists so no
 /// single key holds privileged power over a deployed contract — and it applies
 /// in full to `DistributionFactory`, which has an owner, a fee, and a pause.

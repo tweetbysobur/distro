@@ -15,7 +15,7 @@ import { Distribution } from "./Distribution.sol";
 /// cannot reach another's escrow either. That is provable in tests, and it is
 /// the property the "not a custodian" claim rests on.
 ///
-/// Owner must be a **Safe multisig**, never an EOA (CLAUDE.md, monskills
+/// Owner must be a **Safe multisig**, never an EOA (AGENTS.md, monskills
 /// `wallet`). Unlike `Multisend` — which is ownerless, so its deployer holds no
 /// power — this contract has real privileges and the rule applies in full.
 contract DistributionFactory is Ownable {

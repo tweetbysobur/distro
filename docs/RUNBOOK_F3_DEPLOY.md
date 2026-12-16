@@ -192,7 +192,7 @@ Then POST to `https://agents.devnads.com/v1/verify` per the `scaffold` skill. `M
 
 ## 4. On the Safe-multisig rule
 
-CLAUDE.md requires deploys to go through a Safe, never a bare EOA. That rule exists so no single key holds privileged power over a deployed contract — and it applies **in full** to `DistributionFactory` (owner, fee, pause).
+AGENTS.md requires deploys to go through a Safe, never a bare EOA. That rule exists so no single key holds privileged power over a deployed contract — and it applies **in full** to `DistributionFactory` (owner, fee, pause).
 
 **`Multisend` has no owner, no admin, no privileged role at all.** The deployer cannot pause it, upgrade it, take a fee, or touch a single token. Who broadcasts the transaction is therefore not a security property — it only determines the address. A plain EOA is fine here, and is the pragmatic choice for testnet calibration.
 

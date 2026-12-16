@@ -178,7 +178,7 @@ distro/
 ├── database/                       # Postgres migrations/
 ├── docs/                            # specs (PRD, CONTRACT_SPEC, DATABASE, API, …)
 ├── PRODUCT.md · DESIGN.md          # impeccable design context
-└── CLAUDE.md · README.md
+└── AGENTS.md · README.md
 ```
 
 **Why this shape:** monorepo per the monskills scaffold convention (`contracts/` + `web/`), so a single checkout builds everything. `lib/` splits by concern (auth, wagmi, database) rather than by type, so a feature's server + client pieces live together. The indexer, when built, becomes a sibling top-level service (`indexer/`), never a route handler.
