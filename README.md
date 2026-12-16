@@ -88,9 +88,22 @@ Both live contracts are stateless and non-custodial by construction: tokens move
 **Auth** — Sign-In With Ethereum (SIWE) → stateless JWT session. No third-party wallet-auth provider.
 **Data** — Neon Postgres as an index/cache over onchain state; the chain is always the source of truth for what actually happened.
 
+## Landing page
+
+![Distro landing page](docs/images/landing.png)
+
+A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", one button, and the real dashboard layout in a browser window on a purple field. Under it:
+
+- **How it works.** Add recipients, choose a token, review, approve.
+- **The guarantees.** Non-custodial, one failure stays one failure, a public record. It links both live contracts on the Monad explorer and states they are unaudited.
+- **FAQ.** Six short answers.
+- **Closing band.** One button to connect a wallet.
+
+It shows no sample data, logos, testimonials or counts. Values in the dashboard picture are dashes. Scheduled runs are marked as not live.
+
 ## Design
 
-The dashboard and landing page follow [DESIGN.md](DESIGN.md) (v4). One brand purple, flat bordered panels, a framed app shell with a sidebar, plain-text status with a dot, tabular figures. The landing page is a centred serif hero with the real dashboard layout shown in a browser window, then how it works, the guarantees, FAQ and a closing band. It shows no sample data, logos or counts, and marks scheduling as not live.
+The landing page and the dashboard follow [DESIGN.md](DESIGN.md) (v4). White and one purple, `#6D5EF7`. Two typefaces: Instrument Serif for landing headlines and the wordmark, Geist for everything else, with the dashboard in Geist only. The dashboard is a framed shell with a sidebar, a purple page header on each page, flat bordered panels, status as text with a dot, and tabular figures. Nothing lifts, glows or casts a shadow.
 
 ## Documentation
 
