@@ -173,7 +173,7 @@ export function RecipientManager({
             Upload CSV
           </Button>
           <span className="text-xs text-muted-foreground">
-            Format: <code className="font-mono">address,amount</code> — one per line.
+            Format: <code className="font-mono">address,amount</code>, one per line.
           </span>
         </div>
 
@@ -272,7 +272,7 @@ export function RecipientManager({
           <span className="flex items-center gap-2 text-muted-foreground">
             <AlertTriangle className="size-4 shrink-0" />
             {result.duplicates.length} address
-            {result.duplicates.length === 1 ? "" : "es"} appear more than once — each will be paid
+            {result.duplicates.length === 1 ? "" : "es"} appear more than once, each will be paid
             every time it appears.
           </span>
           <Button variant="secondary" size="sm" onClick={onMergeDuplicates} disabled={!result.ok}>

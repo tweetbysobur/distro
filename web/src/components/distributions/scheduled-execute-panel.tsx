@@ -133,7 +133,7 @@ export function ScheduledExecutePanel({
         break;
       case "approve:required":
         setStatus(
-          `Approve ${formatAmountWithSymbol(ev.amount, token.decimals, token.symbol)} — confirm in your wallet`,
+          `Approve ${formatAmountWithSymbol(ev.amount, token.decimals, token.symbol)}, confirm in your wallet`,
         );
         break;
       case "approve:skipped":
@@ -181,7 +181,7 @@ export function ScheduledExecutePanel({
         <button
           type="button"
           onClick={run}
-          className="inline-flex w-fit items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary-hover"
+          className="inline-flex w-fit items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
         >
           Create scheduled distribution
         </button>
@@ -204,7 +204,7 @@ export function ScheduledExecutePanel({
                 <Loader2 className="size-4 shrink-0 animate-spin text-info" />
               )}
               <span className="text-muted-foreground">
-                {t.label} — {t.confirmed ? "confirmed" : "submitted, waiting…"}
+                {t.label}, {t.confirmed ? "confirmed" : "submitted, waiting…"}
               </span>
               <span className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
                 {truncateAddress(t.hash)}
@@ -225,7 +225,7 @@ export function ScheduledExecutePanel({
       {done ? (
         <div className="rounded-xl border border-success/30 bg-success-surface px-4 py-3 text-sm text-success">
           <strong>Escrowed and scheduled.</strong> Anyone can trigger execution once the scheduled
-          time arrives — you don&apos;t need to be online.
+          time arrives, you don&apos;t need to be online.
         </div>
       ) : null}
     </div>

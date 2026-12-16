@@ -66,7 +66,7 @@ export function SchedulePicker({ value, onChange, schedulingAvailable }: Schedul
             Send now
           </span>
           <span className="text-xs text-muted-foreground">
-            You sign, and it sends immediately. No custody — tokens move straight from your wallet.
+            You sign, and it sends immediately. No custody, tokens move straight from your wallet.
           </span>
         </button>
 
@@ -91,7 +91,7 @@ export function SchedulePicker({ value, onChange, schedulingAvailable }: Schedul
           <span className="text-xs text-muted-foreground">
             {schedulingAvailable
               ? "Escrows the funds now; anyone can trigger the run once the time arrives, even if you're offline."
-              : 'Not available on this network yet — the escrow contract isn\'t deployed. Use "Send now" instead.'}
+              : 'Not available on this network yet, the escrow contract isn\'t deployed. Use "Send now" instead.'}
           </span>
         </button>
       </div>

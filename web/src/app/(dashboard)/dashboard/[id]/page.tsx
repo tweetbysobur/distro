@@ -142,7 +142,7 @@ export default async function DistributionDetailPage({
       </Panel>
 
       {/* Scheduled distribution: escrowed and committed, but execution itself
-          is a separate, later action — permissionless on the contract, only
+          is a separate, later action, permissionless on the contract, only
           reachable from here today (see the module doc on
           ExecuteScheduledChunksPanel's sibling engine for the honest limit). */}
       {dist.kind === "scheduled" &&
@@ -206,7 +206,7 @@ export default async function DistributionDetailPage({
             {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
           </p>
           <p className="mt-1 mb-3 text-muted-foreground">
-            Those tokens never left your wallet — they&apos;re still yours. Retrying sends only the
+            Those tokens never left your wallet, they&apos;re still yours. Retrying sends only the
             failed subset; nobody gets paid twice.
           </p>
           {isAddress(dist.tokenAddress) ? (
@@ -227,7 +227,7 @@ export default async function DistributionDetailPage({
             {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
           </p>
           <p className="mt-1 mb-3 text-muted-foreground">
-            Those tokens are held in the escrow contract, not your wallet — retrying moves the same
+            Those tokens are held in the escrow contract, not your wallet, retrying moves the same
             escrowed funds; nobody gets paid twice.
           </p>
           <ScheduledRetryPanel

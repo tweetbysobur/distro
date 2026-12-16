@@ -158,7 +158,7 @@ export function DistributionReview({
 
       {insufficient && balance !== undefined ? (
         <p className="rounded-xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
-          Insufficient balance — short by{" "}
+          Insufficient balance, short by{" "}
           {formatAmountWithSymbol(total - balance, token.decimals, token.symbol)}.
         </p>
       ) : null}

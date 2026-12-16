@@ -307,7 +307,7 @@ export function CreateFlow() {
 
         {/* Review and send are two acts, and only one is ever on screen. Before
             save: the review, whose button says "Continue to send" (it saves a
-            draft — it must not claim to distribute). After save: the send step
+            draft, it must not claim to distribute). After save: the send step
             alone, so there are never two competing distribute buttons (punch
             list P0). */}
         {step === "review" && token ? (
@@ -387,7 +387,7 @@ export function CreateFlow() {
                 ) : null}
               </div>
               <p className="text-xs text-muted-foreground">
-                Saves the token and recipient list for reuse — not this run itself. Reuse it from{" "}
+                Saves the token and recipient list for reuse, not this run itself. Reuse it from{" "}
                 <button
                   type="button"
                   onClick={() => router.push("/dashboard/templates")}

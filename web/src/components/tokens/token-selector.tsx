@@ -142,7 +142,7 @@ export function TokenSelector({
 
               {insufficient && requiredAmount !== undefined && balance !== undefined ? (
                 <p className="text-destructive">
-                  Insufficient balance — this distribution needs{" "}
+                  Insufficient balance, this distribution needs{" "}
                   {formatAmountWithSymbol(requiredAmount, token.decimals, token.symbol)}, short by{" "}
                   {formatAmountWithSymbol(requiredAmount - balance, token.decimals, token.symbol)}.
                 </p>

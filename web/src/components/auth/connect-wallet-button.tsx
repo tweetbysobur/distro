@@ -13,11 +13,16 @@ import { useAuth } from "./use-auth";
 export function ConnectWalletButton({
   label = "Connect Wallet",
   size = "sm",
+  className,
+  trailing,
 }: {
   /** Signed-out CTA text — callers on the marketing surface (e.g. the hero)
    * override this to match their own copy ("Start Distribution"). */
   label?: string;
   size?: "sm" | "default" | "lg";
+  className?: string;
+  /** Shown after the label on the signed-out button, e.g. an arrow. */
+  trailing?: React.ReactNode;
 }) {
   const {
     address,
@@ -58,9 +63,15 @@ export function ConnectWalletButton({
 
   return (
     <div className="flex flex-col items-end gap-1.5">
-      <Button size={size} onClick={() => signIn().catch(() => {})} disabled={isSigningIn}>
+      <Button
+        size={size}
+        className={className}
+        onClick={() => signIn().catch(() => {})}
+        disabled={isSigningIn}
+      >
         {isSigningIn ? <Loader2 className="animate-spin" /> : null}
         {isSigningIn ? "Check your wallet…" : label}
+        {isSigningIn ? null : trailing}
       </Button>
       {signInError ? (
         <p className="max-w-64 text-right text-xs text-destructive">

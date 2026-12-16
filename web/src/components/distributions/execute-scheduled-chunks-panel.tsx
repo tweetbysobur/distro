@@ -146,7 +146,7 @@ export function ExecuteScheduledChunksPanel({
       <div className="flex items-start gap-2 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
         <Clock className="mt-0.5 size-4 shrink-0" />
         <span>
-          Not executable yet — scheduled for {local} ({utc}). Anyone can trigger it once that time
+          Not executable yet, scheduled for {local} ({utc}). Anyone can trigger it once that time
           arrives.
         </span>
       </div>
@@ -160,14 +160,14 @@ export function ExecuteScheduledChunksPanel({
           <button
             type="button"
             onClick={run}
-            className="inline-flex w-fit items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary-hover"
+            className="inline-flex w-fit items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
           >
             Execute {chunks.length === 1 ? "this chunk" : `${chunks.length} remaining chunks`}
           </button>
           {executeAfter ? (
             <div className="flex flex-col gap-1">
               <p className="text-xs text-muted-foreground">
-                Scheduled for {formatScheduleForDisplay(executeAfter).local} — the contract itself
+                Scheduled for {formatScheduleForDisplay(executeAfter).local}, the contract itself
                 enforces this, this button just attempts it.
               </p>
               <ScheduleCountdown executeAfter={executeAfter} />

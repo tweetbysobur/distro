@@ -193,11 +193,11 @@ export function ExecutePanel({
         switch (ev.type) {
           case "approve:required":
             setStatus(
-              `Approve ${formatAmountWithSymbol(ev.amount, token.decimals, token.symbol)} — confirm in your wallet`,
+              `Approve ${formatAmountWithSymbol(ev.amount, token.decimals, token.symbol)}, confirm in your wallet`,
             );
             break;
           case "approve:skipped":
-            setStatus("Already approved — sending");
+            setStatus("Already approved, sending");
             break;
           case "approve:submitted":
             setStatus("Approval submitted, waiting for confirmation…");
@@ -294,7 +294,7 @@ export function ExecutePanel({
                 <Loader2 className="size-4 shrink-0 animate-spin text-info" />
               )}
               <span className="text-muted-foreground">
-                Transaction {i + 1} — {t.confirmed ? "confirmed" : "submitted, waiting…"}
+                Transaction {i + 1}, {t.confirmed ? "confirmed" : "submitted, waiting…"}
               </span>
               {explorer ? (
                 <a
@@ -319,7 +319,7 @@ export function ExecutePanel({
             <p>{error}</p>
             {paid > 0 ? (
               <p className="mt-1 text-muted-foreground">
-                {paid} recipient{paid === 1 ? " was" : "s were"} already paid — those payments
+                {paid} recipient{paid === 1 ? " was" : "s were"} already paid, those payments
                 stand. The rest were not sent.
               </p>
             ) : null}
@@ -340,7 +340,7 @@ export function ExecutePanel({
               <strong>
                 {paid} paid · {failed} failed.
               </strong>{" "}
-              The failed payments never left your wallet — those tokens are still yours, and you can
+              The failed payments never left your wallet, those tokens are still yours, and you can
               retry them.
             </>
           ) : (

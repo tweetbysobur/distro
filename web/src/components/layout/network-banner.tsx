@@ -36,7 +36,7 @@ export function NetworkBanner() {
         <AlertTriangle className="size-4 shrink-0" />
         <span>
           Wrong network. Distro runs on <strong>Monad Mainnet</strong>
-          {isStagingEnabled ? " (or Monad Testnet in staging)" : " only"} — actions stay disabled
+          {isStagingEnabled ? " (or Monad Testnet in staging)" : " only"}, actions stay disabled
           until you switch.
         </span>
       </div>

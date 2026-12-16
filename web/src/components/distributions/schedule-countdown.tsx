@@ -58,7 +58,7 @@ export function ScheduleCountdown({ executeAfter }: { executeAfter: number }) {
         <span className="text-info">Scheduled time has arrived</span>
       ) : (
         <span>
-          Executes in {label} — {local} ({utc})
+          Executes in {label}, {local} ({utc})
         </span>
       )}
     </span>

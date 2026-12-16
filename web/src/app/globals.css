@@ -18,6 +18,7 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
   --color-canvas: var(--canvas);
   --color-border-soft: var(--border-soft);
 
@@ -218,8 +219,13 @@
   font-feature-settings: "tnum" 1, "zero" 1;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+/* Landing: a faint dot texture on the hero, and the brand field the product
+   frame sits on. Both are static. */
+.dot-texture {
+  background-image: radial-gradient(rgb(42 42 51 / 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.brand-field {
+  background: linear-gradient(160deg, #4a3cc4 0%, #6d5ef7 45%, #8b7cff 75%, #b9afff 100%);
 }

@@ -3,24 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/**
- * DESIGN.md v3: buttons use the `md` radius (16px) — `lg` (24px) is reserved
- * for cards, and now resolves much bigger than before, so it must not leak
- * into controls. Primary carries a resting shadow that deepens on hover (the
- * "floating" premium tell); secondary/ghost stay white with a hairline
- * lavender border rather than a filled block.
- */
+/** Buttons are flat: hover changes colour, never position or shadow. */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:transition-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors duration-150 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-sm hover:-translate-y-px hover:bg-primary-hover hover:shadow-md",
+          "bg-primary text-primary-foreground hover:bg-primary-hover",
         outline:
           "border-border bg-background hover:bg-light-purple hover:text-foreground aria-expanded:bg-light-purple aria-expanded:text-foreground",
         secondary:
-          "border-border bg-background text-secondary-foreground shadow-xs hover:border-border-strong hover:bg-secondary aria-expanded:bg-secondary",
+          "border-border bg-background text-secondary-foreground hover:border-border-strong hover:bg-secondary aria-expanded:bg-secondary",
         ghost:
           "hover:bg-light-purple hover:text-foreground aria-expanded:bg-light-purple aria-expanded:text-foreground",
         destructive:
