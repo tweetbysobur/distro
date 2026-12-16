@@ -65,7 +65,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <DashboardNav />
           </nav>
           <div className="px-3 pt-3 pb-1">
-            <ConnectWalletButton size="sm" />
+            <div className="[&>div]:items-stretch"><ConnectWalletButton size="sm" /></div>
           </div>
         </aside>
 
@@ -93,7 +93,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             {newButton}
             <DashboardNav onNavigate={() => setOpen(false)} />
             <div className="border-t border-border-soft pt-3">
-              <ConnectWalletButton size="sm" />
+              <div className="[&>div]:items-stretch"><ConnectWalletButton size="sm" /></div>
             </div>
           </nav>
         </header>
