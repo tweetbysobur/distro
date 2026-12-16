@@ -125,6 +125,10 @@ A centred hero with a serif headline, one primary pill button with an arrow, and
 
 A faint dot texture sits behind the hero only (`.dot-texture`).
 
+## Landing rhythm
+
+Sections alternate white and lavender (`light-purple`). Cards take the opposite tint: lavender cards on white, brand-field cards and a white card on lavender. The footer is lavender with four columns.
+
 ## Glass
 
 Glass (`.glass-card`) appears twice on the landing page: the review card above the product window and the closing call to action. Both sit on the brand field, never on white. Blur applies from 768px up. Phones get a plain translucent panel.

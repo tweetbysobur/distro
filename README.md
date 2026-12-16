@@ -94,10 +94,11 @@ Both live contracts are stateless and non-custodial by construction: tokens move
 
 A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", one button, and the real dashboard layout in a browser window on a purple field, with a glass card above it that shows the review step. Under it:
 
-- **How it works.** Four cards: add recipients, choose a token, review, approve. Each ends in a small document row of real facts.
-- **The guarantees.** Three cards: non-custodial, one failure stays one failure, a public record. A contracts card lists both live addresses in full, links the Monad explorer and marks them unaudited.
-- **FAQ.** Six short answers.
+- **How it works.** Four lavender cards: add recipients, choose a token, review, approve. Each ends in a small document row of real facts.
+- **The guarantees.** Three purple cards: non-custodial, one failure stays one failure, a public record. A white contracts card lists both live addresses in full, links the Monad explorer and marks them unaudited.
+- **FAQ.** Six short answers in a lavender card.
 - **Closing band.** A glass card on the purple field with one button to connect a wallet.
+- **Footer.** Four columns (brand and live status, product, contracts, resources) and a bottom bar with the licence and chain id.
 
 It shows no sample data, logos, testimonials or counts. Values in the dashboard picture are dashes. Scheduled runs are marked as not live.
 

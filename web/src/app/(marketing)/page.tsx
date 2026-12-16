@@ -90,10 +90,12 @@ function Hero() {
   );
 }
 
-/** One card style for the whole page: white, 1px border, 16px radius, flat.
- * Hover changes the border colour only. */
-const CARD =
-  "flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong";
+/** Cards are flat with a 16px radius and a 1px border. Hover changes the
+ * border colour only. Three fills: lavender on white sections, the brand field
+ * for the guarantees, white on lavender sections. */
+const CARD_BASE = "flex flex-col rounded-2xl border p-6 transition-colors";
+const CARD_LAVENDER = `${CARD_BASE} border-primary/15 bg-lavender hover:border-primary/35`;
+const CARD_FIELD = `${CARD_BASE} hero-field border-transparent text-primary-foreground`;
 
 type Step = { title: string; body: string; detail: [string, string][] };
 
@@ -129,7 +131,7 @@ const STEPS: Step[] = [
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-6">
+    <section id="how-it-works" className="scroll-mt-6 bg-background">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="max-w-xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
@@ -143,13 +145,13 @@ function HowItWorks() {
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((st) => (
             <li key={st.title} className="flex">
-              <article className={`${CARD} w-full`}>
+              <article className={`${CARD_LAVENDER} w-full`}>
                 <h3 className="text-lg font-semibold tracking-tight">{st.title}</h3>
                 <p className="mt-2 text-sm text-charcoal-muted">{st.body}</p>
-                <dl className="mt-auto flex flex-col gap-1.5 border-t border-border-soft pt-4 text-xs">
+                <dl className="mt-auto flex flex-col gap-1.5 border-t border-primary/15 pt-4 text-xs">
                   {st.detail.map(([k, v]) => (
                     <div key={k} className="flex items-baseline justify-between gap-4">
-                      <dt className="shrink-0 text-muted-foreground">{k}</dt>
+                      <dt className="shrink-0 text-charcoal-muted">{k}</dt>
                       <dd className="num text-right font-mono text-foreground">{v}</dd>
                     </div>
                   ))}
@@ -185,7 +187,7 @@ const CONTRACTS = [
 
 function Security() {
   return (
-    <section id="security" className="scroll-mt-6 bg-canvas">
+    <section id="security" className="scroll-mt-6 bg-light-purple">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
         <h2 className="max-w-2xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           The guarantees live in the contracts
@@ -193,15 +195,15 @@ function Security() {
         <ul className="mt-14 grid gap-4 sm:grid-cols-3">
           {FACTS.map((f) => (
             <li key={f.title} className="flex">
-              <article className={`${CARD} w-full`}>
+              <article className={`${CARD_FIELD} w-full`}>
                 <h3 className="text-lg font-semibold tracking-tight">{f.title}</h3>
-                <p className="mt-2 text-sm text-charcoal-muted">{f.body}</p>
+                <p className="mt-2 text-sm text-primary-foreground/90">{f.body}</p>
               </article>
             </li>
           ))}
         </ul>
 
-        <div className="mt-4 rounded-2xl border border-border bg-background">
+        <div className="mt-4 rounded-2xl border border-primary/15 bg-background">
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 pt-5 pb-4">
             <h3 className="text-[15px] font-semibold">Live contracts</h3>
             <Status tone="warning">Unaudited</Status>
@@ -275,14 +277,14 @@ const FAQ = [
 
 function Faq() {
   return (
-    <section id="faq" className="scroll-mt-6">
+    <section id="faq" className="scroll-mt-6 bg-background">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.4fr]">
         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           Questions
         </h2>
-        <div className="rounded-2xl border border-border bg-background px-6">
+        <div className="rounded-2xl border border-primary/15 bg-lavender/60 px-6">
           {FAQ.map((it) => (
-            <details key={it.q} className="group border-b border-border-soft py-5 last:border-b-0">
+            <details key={it.q} className="group border-b border-primary/10 py-5 last:border-b-0">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
                 {it.q}
                 <span
@@ -329,31 +331,83 @@ function ClosingBand() {
   );
 }
 
+const FOOTER_COLUMNS: { heading: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+  {
+    heading: "Product",
+    links: [
+      { label: "Dashboard", href: "/dashboard" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "Security", href: "#security" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    heading: "Contracts",
+    links: [
+      { label: "Multisend", href: `${EXPLORER}/${MULTISEND}`, external: true },
+      { label: "MultisendNative", href: `${EXPLORER}/${MULTISEND_NATIVE}`, external: true },
+      { label: "Source code", href: `${REPO}/tree/main/contracts`, external: true },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { label: "Documentation", href: `${REPO}/tree/main/docs`, external: true },
+      { label: "Roadmap", href: `${REPO}/blob/main/docs/ROADMAP.md`, external: true },
+      { label: "GitHub", href: REPO, external: true },
+      { label: "Monad Explorer", href: "https://monadscan.com", external: true },
+    ],
+  },
+];
+
 function Footer() {
   return (
-    <footer className="border-t border-border-soft">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-10 text-sm text-charcoal-muted sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-2 text-foreground">
-          <DistroMark className="size-4 text-primary" />
-          <span className="font-semibold">Distro</span>
-          <span className="font-normal text-charcoal-muted">
-            Not a wallet, exchange, bridge, bank or custodian.
-          </span>
-        </p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/dashboard" className="hover:text-foreground">
-            Dashboard
-          </Link>
-          <a href={REPO} target="_blank" rel="noreferrer" className="hover:text-foreground">
-            GitHub
-          </a>
-          <a href={`${REPO}/tree/main/docs`} target="_blank" rel="noreferrer" className="hover:text-foreground">
-            Docs
-          </a>
-          <a href="https://monadscan.com" target="_blank" rel="noreferrer" className="hover:text-foreground">
-            Monad Explorer
-          </a>
-        </nav>
+    <footer className="border-t border-primary/15 bg-light-purple">
+      <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-10">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div>
+            <p className="flex items-center gap-2.5 text-primary">
+              <DistroMark className="size-6" />
+              <span className="font-serif text-[1.75rem] leading-none text-foreground">Distro</span>
+            </p>
+            <p className="mt-4 max-w-xs text-sm text-charcoal-muted">
+              Onchain distribution for Monad. Not a wallet, exchange, bridge, bank or custodian.
+            </p>
+            <div className="mt-5">
+              <Status tone="success">Live on Monad Mainnet</Status>
+            </div>
+          </div>
+          {FOOTER_COLUMNS.map((col) => (
+            <nav key={col.heading} aria-label={col.heading}>
+              <h2 className="text-sm font-semibold text-foreground">{col.heading}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm text-charcoal-muted">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    {l.external ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="transition-colors hover:text-primary-text"
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="transition-colors hover:text-primary-text">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-primary/15 pt-6 text-xs text-charcoal-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Distro. Released under the MIT License.</p>
+          <p className="num font-mono">Monad Mainnet · chain id 143 · contracts unaudited</p>
+        </div>
       </div>
     </footer>
   );
