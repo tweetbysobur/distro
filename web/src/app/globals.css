@@ -15,9 +15,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-border-soft: var(--border-soft);
 
   /* Brand purple. primary-hover carries real AA margin for small/dense
      labels (5.4:1+); primary-text is the deepened variant for text-on-tint
@@ -144,6 +146,8 @@
   --accent: #efeaff;
   --accent-foreground: #5646d6;
 
+  --canvas: #f8f7fd;
+  --border-soft: #f0eef9;
   --border: #e8e6f5;
   --border-strong: #d9d2f2;
   --input: #e8e6f5;
@@ -200,4 +204,22 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/* Dashboard surfaces, built on the CUPA pattern: a brand-field header on each
+   page, flat bordered panels, tabular figures. Nothing here lifts, glows or
+   casts a shadow. White text sits on the field at 4.9:1 or better. */
+.hero-field {
+  background: linear-gradient(135deg, #6a5bf3 0%, #5a4ce0 50%, #4a3cc4 100%);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }

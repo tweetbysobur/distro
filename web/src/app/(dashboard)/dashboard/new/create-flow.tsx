@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, BookmarkPlus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { Panel } from "@/components/ui/panel";
 import { cn } from "@/lib/utils";
 import { TokenSelector } from "@/components/tokens/token-selector";
 import { RecipientManager } from "@/components/recipients/recipient-manager";
@@ -206,19 +207,23 @@ export function CreateFlow() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-10 sm:py-12">
-      <button
-        onClick={() => router.push("/dashboard")}
-        className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Distributions
-      </button>
-
-      <h1 className="mb-8 text-3xl font-semibold tracking-tight">New distribution</h1>
+    <div className="mx-auto w-full max-w-3xl">
+      <PageHeader
+        back={
+          <button
+            onClick={() => router.push("/dashboard")}
+            className="flex items-center gap-1.5 hover:text-white"
+          >
+            <ArrowLeft className="size-4" />
+            Distributions
+          </button>
+        }
+        title="New distribution"
+        description="Four steps. Nothing is sent until you approve in your wallet."
+      />
       <StepRail current={step} />
 
-      <Card className="mt-8 p-6 sm:p-8">
+      <Panel id="step" className="mt-5 p-1 sm:p-3">
         {step === "details" ? (
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-1.5">
@@ -230,7 +235,7 @@ export function CreateFlow() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="March payroll"
-                className="h-9 rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               />
             </div>
 
@@ -402,7 +407,7 @@ export function CreateFlow() {
             </div>
           )
         ) : null}
-      </Card>
+      </Panel>
     </div>
   );
 }
@@ -410,44 +415,28 @@ export function CreateFlow() {
 function StepRail({ current }: { current: Step }) {
   const currentIndex = STEPS.findIndex((s) => s.id === current);
   return (
-    <ol className="flex items-center">
+    <ol className="grid grid-cols-4 gap-2" aria-label="Progress">
       {STEPS.map((s, i) => {
         const done = i < currentIndex;
         const active = i === currentIndex;
         return (
-          <li key={s.id} className="flex flex-1 items-center last:flex-none">
-            <div className="flex flex-col items-center gap-2">
-              <div
-                className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-colors",
-                  done
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : active
-                      ? "border-primary bg-light-purple text-primary-text"
-                      : "border-border bg-background text-muted-foreground",
-                )}
-              >
-                {done ? <Check className="size-4" /> : i + 1}
-              </div>
-              <span
-                className={cn(
-                  "text-xs font-medium whitespace-nowrap",
-                  active ? "text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {s.label}
-              </span>
-            </div>
-            {i < STEPS.length - 1 ? (
-              <div
-                aria-hidden
-                className={cn(
-                  "mx-2 h-px flex-1 transition-colors sm:mx-4",
-                  done ? "bg-primary" : "bg-border",
-                )}
-                style={{ marginBottom: "1.25rem" }}
-              />
-            ) : null}
+          <li key={s.id} aria-current={active ? "step" : undefined} className="flex flex-col gap-2">
+            <span
+              aria-hidden
+              className={cn(
+                "h-1 rounded-full transition-colors",
+                done || active ? "bg-primary" : "bg-border",
+              )}
+            />
+            <span
+              className={cn(
+                "flex items-center gap-1.5 text-xs font-medium",
+                active ? "text-foreground" : done ? "text-primary-text" : "text-muted-foreground",
+              )}
+            >
+              {done ? <Check className="size-3.5" aria-hidden /> : null}
+              {s.label}
+            </span>
           </li>
         );
       })}

@@ -2,6 +2,8 @@ import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Panel } from "@/components/ui/panel";
+import { PageHeader } from "@/components/ui/page-header";
 import { verifySessionToken } from "@/lib/auth/session";
 import { SESSION_COOKIE } from "@/lib/auth/constants";
 import { findUserId } from "@/lib/db/users";
@@ -86,53 +88,58 @@ export default async function DistributionDetailPage({
       : [];
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-10">
-      <Link
-        href="/dashboard"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Distributions
-      </Link>
-
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{dist.name}</h1>
-          <p className="mt-1 font-mono text-sm text-muted-foreground">
+    <>
+      <PageHeader
+        back={
+          <Link href="/dashboard" className="inline-flex items-center gap-1.5 hover:text-white">
+            <ArrowLeft className="size-4" />
+            Distributions
+          </Link>
+        }
+        title={dist.name}
+        description={
+          <span className="num font-mono">
             {dist.tokenSymbol} · {truncateAddress(dist.tokenAddress)} ·{" "}
             {new Date(dist.createdAt).toLocaleDateString()}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {dist.status === "draft" ? (
-            <Link
-              href={`/dashboard/new?template=${dist.id}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-surface"
-            >
-              Duplicate as template
-            </Link>
-          ) : null}
-          {dist.status === "failed" && summary.paid === 0 ? (
-            <ResetDistributionButton distributionId={dist.id} />
-          ) : null}
-          <StatusBadge status={dist.status} count={failedCount} />
-        </div>
-      </div>
+          </span>
+        }
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            {dist.status === "draft" ? (
+              <Link
+                href={`/dashboard/new?template=${dist.id}`}
+                className="inline-flex min-h-9 items-center rounded-xl bg-white/15 px-3 text-sm font-medium text-white hover:bg-white/25"
+              >
+                Duplicate as template
+              </Link>
+            ) : null}
+            {dist.status === "failed" && summary.paid === 0 ? (
+              <ResetDistributionButton distributionId={dist.id} />
+            ) : null}
+            <span className="rounded-xl bg-white px-3 py-1.5 text-foreground">
+              <StatusBadge status={dist.status} count={failedCount} />
+            </span>
+          </div>
+        }
+      />
 
-      {/* Summary — every figure counted from the rows, none assumed */}
-      <dl className="mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
-        <Stat label="Paid" value={String(summary.paid)} tone="success" />
-        <Stat
-          label="Failed"
-          value={String(summary.failed)}
-          tone={summary.failed > 0 ? "warning" : "muted"}
-        />
-        <Stat label="Recipients" value={String(dist.recipientCount)} />
-        <Stat
-          label="Delivered"
-          value={formatAmountWithSymbol(summary.totalPaid, dist.tokenDecimals, dist.tokenSymbol)}
-        />
-      </dl>
+      <div className="flex flex-col gap-5">
+      {/* Summary: every figure counted from the rows, none assumed */}
+      <Panel id="summary" flush className="overflow-hidden">
+        <dl className="grid grid-cols-2 gap-px bg-border-soft sm:grid-cols-4">
+          <Stat label="Paid" value={String(summary.paid)} tone="success" />
+          <Stat
+            label="Failed"
+            value={String(summary.failed)}
+            tone={summary.failed > 0 ? "warning" : "muted"}
+          />
+          <Stat label="Recipients" value={String(dist.recipientCount)} />
+          <Stat
+            label="Delivered"
+            value={formatAmountWithSymbol(summary.totalPaid, dist.tokenDecimals, dist.tokenSymbol)}
+          />
+        </dl>
+      </Panel>
 
       {/* Scheduled distribution: escrowed and committed, but execution itself
           is a separate, later action — permissionless on the contract, only
@@ -141,21 +148,19 @@ export default async function DistributionDetailPage({
       {dist.kind === "scheduled" &&
       dist.escrowAddress &&
       ["ready", "funded", "executing"].includes(dist.status) ? (
-        <section className="mb-8">
-          <h2 className="mb-2 text-sm font-medium">Execution</h2>
+        <Panel id="execution" title="Execution">
           <ExecuteScheduledChunksPanel
             distributionId={dist.id}
             escrowAddress={dist.escrowAddress as `0x${string}`}
             executeAfter={dist.executeAfter}
             chunks={chunksByIndex.map(({ index, payload }) => ({ index, payload }))}
           />
-        </section>
+        </Panel>
       ) : null}
 
       {/* Draft distributions: ready to execute immediately */}
       {dist.status === "draft" ? (
-        <section className="mb-8">
-          <h2 className="mb-2 text-sm font-medium">Execute</h2>
+        <Panel id="execute" title="Execute">
           {dist.kind === "immediate" ? (
             <ExecutePanel
               distributionId={dist.id}
@@ -175,19 +180,18 @@ export default async function DistributionDetailPage({
               }))}
             />
           ) : (
-            <div className="rounded-lg border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
+            <div className="rounded-xl border border-primary/20 bg-light-purple px-4 py-3 text-sm text-primary-text">
               Scheduled distributions require fund() to be called from the create flow before
               execution is available. Finish the creation process to fund and execute.
             </div>
           )}
-        </section>
+        </Panel>
       ) : null}
 
       {dist.kind === "immediate" && pendingBatches.length > 0 ? (
-        <section>
-          <h2 className="mb-2 text-sm font-medium">Sync transaction</h2>
+        <Panel id="sync" title="Sync transaction">
           <ReconcileTransactionPanel distributionId={dist.id} pendingBatches={pendingBatches} />
-        </section>
+        </Panel>
       ) : null}
 
       {/* Partial failure leads with the remedy, not the alarm. Two entirely
@@ -197,7 +201,7 @@ export default async function DistributionDetailPage({
           move the SAME escrowed funds via the contract's own `retry`, never
           re-pull from the wallet through Multisend. */}
       {failedCount > 0 && dist.kind === "immediate" ? (
-        <div className="mb-8 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm">
+        <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
           <p className="font-medium text-warning">
             {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
           </p>
@@ -218,7 +222,7 @@ export default async function DistributionDetailPage({
       ) : null}
 
       {failedCount > 0 && dist.kind === "scheduled" && dist.escrowAddress ? (
-        <div className="mb-8 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm">
+        <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
           <p className="font-medium text-warning">
             {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
           </p>
@@ -244,9 +248,8 @@ export default async function DistributionDetailPage({
 
       {/* Transactions — "verifiable onchain" as a link, not a claim */}
       {txs.length > 0 ? (
-        <section className="mb-8">
-          <h2 className="mb-2 text-sm font-medium">Transaction{txs.length === 1 ? "" : "s"}</h2>
-          <ul className="flex flex-col gap-1.5">
+        <Panel id="txs" title={`Transaction${txs.length === 1 ? "" : "s"}`}>
+          <ul className="flex flex-col gap-2">
             {txs.map((t) => (
               <li key={t.batchIndex} className="flex items-center gap-2 text-sm">
                 <span className="text-muted-foreground">Batch {t.batchIndex + 1}</span>
@@ -255,7 +258,7 @@ export default async function DistributionDetailPage({
                     href={`${explorer}/tx/${t.txHash}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-info hover:underline"
+                    className="inline-flex items-center gap-1 num font-mono text-xs text-primary-text hover:underline"
                   >
                     {truncateAddress(t.txHash)}
                     <ExternalLink className="size-3" />
@@ -266,7 +269,7 @@ export default async function DistributionDetailPage({
               </li>
             ))}
           </ul>
-        </section>
+        </Panel>
       ) : null}
 
       <RecipientResults
@@ -275,7 +278,8 @@ export default async function DistributionDetailPage({
         symbol={dist.tokenSymbol}
         explorer={explorer}
       />
-    </main>
+      </div>
+    </>
   );
 }
 
@@ -297,9 +301,9 @@ function Stat({
           ? "text-muted-foreground"
           : "text-foreground";
   return (
-    <div className="bg-background px-4 py-3">
+    <div className="bg-background px-5 py-4">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className={`mt-0.5 font-mono text-sm tabular-nums ${toneClass}`}>{value}</dd>
+      <dd className={`num mt-1 font-mono text-lg ${toneClass}`}>{value}</dd>
     </div>
   );
 }
