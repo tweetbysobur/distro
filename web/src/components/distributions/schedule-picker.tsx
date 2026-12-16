@@ -57,7 +57,7 @@ export function SchedulePicker({ value, onChange, schedulingAvailable }: Schedul
           onClick={selectNow}
           aria-pressed={value.mode === "now"}
           className={cn(
-            "flex flex-col items-start gap-1.5 rounded-lg border px-4 py-3 text-left transition-colors",
+            "flex flex-col items-start gap-1.5 rounded-xl border px-4 py-3 text-left transition-colors",
             value.mode === "now" ? "border-ring bg-muted" : "border-border hover:bg-muted/50",
           )}
         >
@@ -76,7 +76,7 @@ export function SchedulePicker({ value, onChange, schedulingAvailable }: Schedul
           disabled={!schedulingAvailable}
           aria-pressed={value.mode === "scheduled"}
           className={cn(
-            "flex flex-col items-start gap-1.5 rounded-lg border px-4 py-3 text-left transition-colors",
+            "flex flex-col items-start gap-1.5 rounded-xl border px-4 py-3 text-left transition-colors",
             !schedulingAvailable
               ? "cursor-not-allowed border-border opacity-50"
               : value.mode === "scheduled"
@@ -107,7 +107,7 @@ export function SchedulePicker({ value, onChange, schedulingAvailable }: Schedul
             value={localInput}
             min={new Date(Date.now() + MIN_LEAD_SECONDS * 1000).toISOString().slice(0, 16)}
             onChange={(e) => onDatetimeChange(e.target.value)}
-            className="h-9 w-fit rounded-md border border-border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9 w-fit rounded-xl border border-border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           {!validation.ok && validation.errors.length > 0 ? (
             <p className="text-xs text-destructive">{validation.errors[0].message}</p>

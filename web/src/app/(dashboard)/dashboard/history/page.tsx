@@ -1,13 +1,14 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight, ChevronLeft, Inbox } from "lucide-react";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 import { verifySessionToken } from "@/lib/auth/session";
 import { SESSION_COOKIE } from "@/lib/auth/constants";
 import { findUserId } from "@/lib/db/users";
 import { getHistory, HISTORY_GROUPS, type HistoryGroup } from "@/lib/db/dashboard";
-import { formatAmount } from "@/lib/recipients/format";
-import { StatusBadge } from "@/components/distributions/status-badge";
+import { DistributionTable } from "@/components/distributions/distribution-table";
+import { Panel } from "@/components/ui/panel";
+import { PageHeader } from "@/components/ui/page-header";
 
 const PAGE_SIZE = 20;
 const GROUP_LABELS: Record<HistoryGroup, string> = {
@@ -58,31 +59,22 @@ export default async function HistoryPage({
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-10 sm:py-12">
-      <Link
-        href="/dashboard"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Dashboard
-      </Link>
+    <>
+      <PageHeader
+        title="History"
+        description="Every distribution you have created. Filter by status."
+      />
 
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">History</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Every distribution you&apos;ve ever created, filterable by status.
-        </p>
-      </div>
-
-      <nav className="mb-6 flex flex-wrap gap-1.5" aria-label="Filter by status">
+      <nav className="mb-4 flex flex-wrap gap-1.5" aria-label="Filter by status">
         {FILTERS.map((f) => (
           <Link
             key={f.value}
             href={f.value === "all" ? "/dashboard/history" : `/dashboard/history?group=${f.value}`}
-            className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+            aria-current={group === f.value ? "page" : undefined}
+            className={`rounded-xl border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
               group === f.value
                 ? "border-primary/30 bg-light-purple text-primary-text"
-                : "border-border text-muted-foreground hover:text-foreground"
+                : "border-border bg-background text-charcoal-muted hover:text-foreground"
             }`}
           >
             {f.label}
@@ -91,61 +83,18 @@ export default async function HistoryPage({
       </nav>
 
       {rows.length === 0 ? (
-        <EmptyState hasFilter={group !== "all"} />
+        <Panel id="empty" title={group !== "all" ? "Nothing matches this filter" : "No distributions yet"}>
+          <p className="text-sm text-charcoal-muted">
+            {group !== "all"
+              ? "Pick a different status, or view all distributions."
+              : "Distributions you create show up here, with every payment."}
+          </p>
+        </Panel>
       ) : (
         <>
-          <div className="overflow-hidden rounded-xl border border-border">
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="border-b border-border bg-surface text-left text-[0.7rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
-                  <tr>
-                    <th className="px-4 py-3">Name</th>
-                    <th className="hidden px-4 py-3 sm:table-cell">Token</th>
-                    <th className="hidden px-4 py-3 text-right sm:table-cell">Recipients</th>
-                    <th className="px-4 py-3 text-right">Total</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="hidden px-4 py-3 md:table-cell">Created</th>
-                    <th className="w-8 px-2 py-3" aria-hidden />
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((d) => (
-                    <tr
-                      key={d.id}
-                      className="group relative border-t border-border transition-colors hover:bg-surface"
-                    >
-                      <td className="px-4 py-3">
-                        <Link
-                          href={`/dashboard/${d.id}`}
-                          className="font-medium outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
-                        >
-                          {d.name}
-                        </Link>
-                      </td>
-                      <td className="hidden px-4 py-3 font-mono text-xs text-muted-foreground sm:table-cell">
-                        {d.tokenSymbol}
-                      </td>
-                      <td className="hidden px-4 py-3 text-right font-mono tabular-nums sm:table-cell">
-                        {d.recipientCount}
-                      </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums">
-                        {formatAmount(BigInt(d.totalAmount), d.tokenDecimals)}
-                      </td>
-                      <td className="px-4 py-3">
-                        <StatusBadge status={d.status} />
-                      </td>
-                      <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
-                        {new Date(d.createdAt).toLocaleDateString()}
-                      </td>
-                      <td className="px-2 py-3 text-right">
-                        <ChevronRight className="ml-auto size-4 text-muted-foreground/50 transition-colors group-hover:text-muted-foreground" />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <Panel id="history" flush>
+            <DistributionTable rows={rows} />
+          </Panel>
 
           {totalPages > 1 ? (
             <div className="mt-4 flex items-center justify-between text-sm">
@@ -155,13 +104,13 @@ export default async function HistoryPage({
                 className={`inline-flex items-center gap-1 ${
                   page <= 1
                     ? "pointer-events-none text-muted-foreground/40"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-charcoal-muted hover:text-foreground"
                 }`}
               >
                 <ChevronLeft className="size-4" />
                 Previous
               </Link>
-              <span className="text-xs text-muted-foreground">
+              <span className="num text-xs text-muted-foreground">
                 Page {page} of {totalPages}
               </span>
               <Link
@@ -170,7 +119,7 @@ export default async function HistoryPage({
                 className={`inline-flex items-center gap-1 ${
                   page >= totalPages
                     ? "pointer-events-none text-muted-foreground/40"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-charcoal-muted hover:text-foreground"
                 }`}
               >
                 Next
@@ -180,7 +129,7 @@ export default async function HistoryPage({
           ) : null}
         </>
       )}
-    </main>
+    </>
   );
 }
 
@@ -190,22 +139,4 @@ function pageHref(group: HistoryGroup | "all", page: number): string {
   if (page > 1) params.set("page", String(page));
   const qs = params.toString();
   return qs ? `/dashboard/history?${qs}` : "/dashboard/history";
-}
-
-function EmptyState({ hasFilter }: { hasFilter: boolean }) {
-  return (
-    <div className="rounded-xl border border-dashed border-border bg-surface px-6 py-20 text-center">
-      <div className="mx-auto mb-4 flex size-11 items-center justify-center rounded-xl border border-border bg-background">
-        <Inbox className="size-5 text-muted-foreground" aria-hidden />
-      </div>
-      <h2 className="text-base font-medium">
-        {hasFilter ? "Nothing matches this filter" : "No distributions yet"}
-      </h2>
-      <p className="mx-auto mt-1.5 max-w-md text-sm text-muted-foreground">
-        {hasFilter
-          ? "Try a different status, or view all distributions."
-          : "Once you create a distribution, it will show up here."}
-      </p>
-    </div>
-  );
 }

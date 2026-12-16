@@ -4,14 +4,21 @@
  * `currentColor`, so it tracks the surrounding text color and works in both
  * themes without a variant. Size it with a className (`h-5 w-5`).
  */
-export function DistroMark({ className }: { className?: string }) {
+export function DistroMark({
+  className,
+  decorative,
+}: {
+  className?: string;
+  decorative?: boolean;
+}) {
   return (
     <svg
       viewBox="30 27 69 74"
       fill="currentColor"
       className={className}
-      role="img"
-      aria-label="Distro"
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : "Distro"}
+      aria-hidden={decorative ? true : undefined}
     >
       <path
         fillRule="evenodd"

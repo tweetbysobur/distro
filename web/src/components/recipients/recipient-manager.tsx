@@ -182,7 +182,7 @@ export function RecipientManager({
           onChange={(e) => setPasteText(e.target.value)}
           placeholder={"Paste a list:\n0x1234…,100\n0xabcd…,250"}
           rows={3}
-          className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="w-full rounded-xl border border-border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
         {pasteText.trim() !== "" ? (
           <div>
@@ -198,7 +198,7 @@ export function RecipientManager({
             value={manualAddress}
             onChange={(e) => setManualAddress(e.target.value)}
             placeholder="0x… address"
-            className="h-9 min-w-64 flex-1 rounded-md border border-border bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9 min-w-64 flex-1 rounded-xl border border-border bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <input
             value={manualAmount}
@@ -206,7 +206,7 @@ export function RecipientManager({
             onKeyDown={(e) => e.key === "Enter" && onAddManual()}
             placeholder="amount"
             inputMode="decimal"
-            className="h-9 w-32 rounded-md border border-border bg-background px-3 text-right font-mono text-sm tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9 w-32 rounded-xl border border-border bg-background px-3 text-right font-mono text-sm tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button variant="secondary" size="sm" onClick={onAddManual}>
             <Plus />
@@ -218,7 +218,7 @@ export function RecipientManager({
       {/* Same amount for everyone — the common case (an equal airdrop or
           reward) shouldn't mean retyping the amount once per row. */}
       {rows.length > 1 ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm">
           <span className="text-muted-foreground">Same amount for everyone?</span>
           <input
             value={bulkAmount}
@@ -226,7 +226,7 @@ export function RecipientManager({
             onKeyDown={(e) => e.key === "Enter" && onApplyToAll()}
             placeholder="amount"
             inputMode="decimal"
-            className="h-8 w-28 rounded-md border border-border bg-background px-2.5 text-right font-mono text-sm tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-8 w-28 rounded-xl border border-border bg-background px-2.5 text-right font-mono text-sm tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button
             variant="secondary"
@@ -241,7 +241,7 @@ export function RecipientManager({
 
       {/* Summary */}
       {rows.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-border px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-border px-4 py-3 text-sm">
           <span className="flex items-center gap-2">
             <Users className="size-4 text-muted-foreground" />
             <span className="font-mono tabular-nums">{result.valid.length}</span>
@@ -268,7 +268,7 @@ export function RecipientManager({
 
       {/* Duplicate warning (never blocking) */}
       {result.duplicates.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/50 px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm">
           <span className="flex items-center gap-2 text-muted-foreground">
             <AlertTriangle className="size-4 shrink-0" />
             {result.duplicates.length} address
@@ -283,7 +283,7 @@ export function RecipientManager({
 
       {/* Editable rows */}
       {rows.length > 0 ? (
-        <div className="max-h-96 overflow-auto rounded-lg border border-border">
+        <div className="max-h-96 overflow-auto rounded-xl border border-border">
           <table className="w-full border-collapse text-sm">
             <thead className="sticky top-0 bg-muted text-left">
               <tr className="text-xs text-muted-foreground">
@@ -331,7 +331,7 @@ export function RecipientManager({
           </table>
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
           No recipients yet. Upload a CSV, paste a list, or add one manually.
         </p>
       )}

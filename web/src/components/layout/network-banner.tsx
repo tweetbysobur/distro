@@ -30,7 +30,7 @@ export function NetworkBanner() {
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 border-b border-warning/30 bg-warning-surface px-6 py-2.5 text-sm"
+      className="flex flex-wrap items-center justify-between gap-3 border-b border-warning/30 bg-warning-surface px-5 py-2.5 text-sm"
     >
       <div className="flex items-center gap-2 text-warning">
         <AlertTriangle className="size-4 shrink-0" />

@@ -98,7 +98,7 @@ export function DistributionReview({
       </div>
 
       {/* Summary */}
-      <dl className="grid gap-3 rounded-lg border border-border p-5 text-sm">
+      <dl className="grid gap-3 rounded-xl border border-border p-5 text-sm">
         <Row label="Distribution name">
           <span className="font-medium">{name || "Untitled distribution"}</span>
         </Row>
@@ -157,14 +157,14 @@ export function DistributionReview({
       </dl>
 
       {insufficient && balance !== undefined ? (
-        <p className="rounded-lg border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
+        <p className="rounded-xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
           Insufficient balance — short by{" "}
           {formatAmountWithSymbol(total - balance, token.decimals, token.symbol)}.
         </p>
       ) : null}
 
       {/* Recipient preview */}
-      <div className="rounded-lg border border-border">
+      <div className="rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead className="bg-surface text-left text-xs text-muted-foreground">
             <tr>
@@ -193,7 +193,7 @@ export function DistributionReview({
       </div>
 
       {/* The irreversibility gate — plain words, not fine print. */}
-      <div className="flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive-surface p-4">
+      <div className="flex flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive-surface p-4">
         <p className="flex items-start gap-2 text-sm text-destructive">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>

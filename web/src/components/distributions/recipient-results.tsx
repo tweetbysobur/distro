@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, X, Clock, ExternalLink, Download } from "lucide-react";
+import { ExternalLink, Download } from "lucide-react";
+import { Panel } from "@/components/ui/panel";
+import { Status } from "@/components/ui/status";
 import { Button } from "@/components/ui/button";
 import { formatAmount } from "@/lib/recipients/format";
 import { truncateAddress } from "@/lib/format";
@@ -79,19 +81,21 @@ export function RecipientResults({
   }
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-medium">Recipients</h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex overflow-hidden rounded-md border border-border">
+    <Panel
+      id="recipients"
+      title="Recipients"
+      flush
+      action={
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex overflow-hidden rounded-xl border border-border">
             {(["all", "paid", "failed"] as Filter[]).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={`px-2.5 py-1 text-xs capitalize ${
                   filter === f
-                    ? "bg-surface-2 font-medium text-foreground"
-                    : "text-muted-foreground hover:bg-surface"
+                    ? "bg-light-purple font-medium text-primary-text"
+                    : "text-muted-foreground hover:bg-light-purple/50"
                 }`}
               >
                 {f} ({counts[f]})
@@ -102,18 +106,18 @@ export function RecipientResults({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search address"
-            className="h-8 w-44 rounded-md border border-border bg-background px-2.5 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-8 w-44 rounded-xl border border-border bg-background px-2.5 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button variant="secondary" size="sm" onClick={exportCsv}>
             <Download />
             CSV
           </Button>
         </div>
-      </div>
-
-      <div className="max-h-[32rem] overflow-auto rounded-lg border border-border">
+      }
+    >
+      <div className="max-h-[32rem] overflow-auto">
         <table className="w-full border-collapse text-sm">
-          <thead className="sticky top-0 bg-surface text-left">
+          <thead className="sticky top-0 bg-background text-left">
             <tr className="text-xs text-muted-foreground">
               <th className="px-4 py-2 font-medium">Address</th>
               <th className="w-32 px-4 py-2 text-right font-medium">Amount</th>
@@ -123,11 +127,11 @@ export function RecipientResults({
           </thead>
           <tbody>
             {shown.map((r) => (
-              <tr key={r.id} className="border-t border-border hover:bg-surface">
+              <tr key={r.id} className="border-t border-border-soft hover:bg-light-purple/50">
                 <td className="px-4 py-2 font-mono text-xs" title={r.address}>
                   {truncateAddress(r.address, 6)}
                 </td>
-                <td className="px-4 py-2 text-right font-mono text-xs tabular-nums">
+                <td className="num px-4 py-2 text-right font-mono text-xs">
                   {formatAmount(BigInt(r.amount), decimals)} {symbol}
                 </td>
                 <td className="px-4 py-2">
@@ -139,7 +143,7 @@ export function RecipientResults({
                       href={`${explorer}/tx/${r.txHash}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-info hover:underline"
+                      className="inline-flex items-center gap-1 num font-mono text-xs text-primary-text hover:underline"
                     >
                       {truncateAddress(r.txHash, 3)}
                       <ExternalLink className="size-3" />
@@ -161,34 +165,25 @@ export function RecipientResults({
           </p>
         ) : null}
       </div>
-    </section>
+    </Panel>
   );
 }
 
 function StatusCell({ status, reason }: { status: string; reason: string | null }) {
-  if (status === "paid") {
-    return (
-      <span className="inline-flex items-center gap-1.5 text-xs text-success">
-        <Check className="size-3.5" />
-        Paid
-      </span>
-    );
-  }
+  if (status === "paid") return <Status tone="success" className="text-xs">Paid</Status>;
   if (status === "failed") {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs text-warning" title={reason ?? ""}>
-        <X className="size-3.5" />
-        Failed
-        {reason ? (
-          <span className="truncate text-muted-foreground">— {reason.split("(")[0].trim()}</span>
-        ) : null}
-      </span>
+      <Status tone="warning" className="text-xs">
+        <span title={reason ?? ""}>
+          Failed
+          {reason ? (
+            <span className="ml-1 truncate text-muted-foreground">
+              {reason.split("(")[0].trim()}
+            </span>
+          ) : null}
+        </span>
+      </Status>
     );
   }
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-      <Clock className="size-3.5" />
-      Not sent
-    </span>
-  );
+  return <Status tone="idle" className="text-xs">Not sent</Status>;
 }

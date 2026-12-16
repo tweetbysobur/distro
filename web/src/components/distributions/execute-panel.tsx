@@ -247,7 +247,7 @@ export function ExecutePanel({
 
   if (!deployed) {
     return (
-      <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning">
+      <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning">
         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
         <span>
           Distro isn&apos;t deployed on this network yet, so this distribution can&apos;t be sent
@@ -266,7 +266,7 @@ export function ExecutePanel({
       ) : null}
 
       {phase === "running" ? (
-        <div className="flex items-center gap-2 rounded-lg border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
+        <div className="flex items-center gap-2 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
           <Loader2 className="size-4 shrink-0 animate-spin" />
           <span>{status}</span>
         </div>
@@ -274,7 +274,7 @@ export function ExecutePanel({
 
       {/* Live tally — the truth as it lands, not a guess */}
       {results.length > 0 || phase === "running" ? (
-        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-lg border border-border px-4 py-3 font-mono text-sm tabular-nums">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 rounded-xl border border-border px-4 py-3 font-mono text-sm tabular-nums">
           <span className="text-success">{paid} paid</span>
           <span className={failed > 0 ? "text-warning" : "text-muted-foreground"}>
             {failed} failed
@@ -313,7 +313,7 @@ export function ExecutePanel({
       ) : null}
 
       {error ? (
-        <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
           <X className="mt-0.5 size-4 shrink-0" />
           <div>
             <p>{error}</p>
@@ -331,8 +331,8 @@ export function ExecutePanel({
         <div
           className={
             failed > 0
-              ? "rounded-lg border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning"
-              : "rounded-lg border border-success/30 bg-success-surface px-4 py-3 text-sm text-success"
+              ? "rounded-xl border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning"
+              : "rounded-xl border border-success/30 bg-success-surface px-4 py-3 text-sm text-success"
           }
         >
           {failed > 0 ? (

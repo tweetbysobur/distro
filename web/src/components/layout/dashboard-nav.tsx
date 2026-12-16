@@ -2,53 +2,51 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { History, Layers, ListChecks, Settings, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const ITEMS = [
-  { href: "/dashboard", label: "Distributions" },
-  { href: "/dashboard/history", label: "History" },
-  { href: "/dashboard/templates", label: "Templates" },
-  { href: "/dashboard/settings", label: "Settings" },
+const ITEMS: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/dashboard", label: "Distributions", icon: ListChecks },
+  { href: "/dashboard/history", label: "History", icon: History },
+  { href: "/dashboard/templates", label: "Templates", icon: Layers },
+  { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-/**
- * Secondary nav for the authenticated dashboard surface. A flat tab strip,
- * not a sidebar — the dashboard has five destinations total, which doesn't
- * earn the extra chrome a sidebar costs on smaller screens.
- */
-// "/dashboard" itself is a prefix of every route here, so its match must
-// exclude the other tabs' subtrees explicitly (detail pages and
-// "/dashboard/new" belong to Distributions, not to any other tab).
+// "/dashboard" is a prefix of every route here, so its match excludes the
+// other items' subtrees. Detail pages and "/dashboard/new" belong to
+// Distributions.
 const OTHER_PREFIXES = ITEMS.filter((i) => i.href !== "/dashboard").map((i) => i.href);
 
-export function DashboardNav() {
+export function DashboardNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <nav className="border-b border-border px-6" aria-label="Dashboard">
-      <div className="mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto">
-        {ITEMS.map((item) => {
-          const active =
-            item.href === "/dashboard"
-              ? pathname === "/dashboard" || !OTHER_PREFIXES.some((p) => pathname.startsWith(p))
-              : pathname.startsWith(item.href);
-          return (
+    <ul className="flex flex-col gap-0.5">
+      {ITEMS.map((item) => {
+        const active =
+          item.href === "/dashboard"
+            ? pathname === "/dashboard" || !OTHER_PREFIXES.some((p) => pathname.startsWith(p))
+            : pathname.startsWith(item.href);
+        const Icon = item.icon;
+        return (
+          <li key={item.href}>
             <Link
-              key={item.href}
               href={item.href}
+              onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "border-b-2 px-3 py-3 text-sm font-medium whitespace-nowrap transition-colors",
+                "flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm transition-colors",
                 active
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
+                  ? "bg-light-purple font-medium text-primary-text"
+                  : "text-charcoal-muted hover:bg-light-purple/60 hover:text-foreground",
               )}
             >
+              <Icon className="size-4 shrink-0" aria-hidden />
               {item.label}
             </Link>
-          );
-        })}
-      </div>
-    </nav>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
