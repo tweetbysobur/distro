@@ -92,18 +92,18 @@ Both live contracts are stateless and non-custodial by construction: tokens move
 
 ![Distro landing page](docs/images/landing.png)
 
-A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", one button, and the real dashboard layout in a browser window on a purple field. Under it:
+A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", one button, and the real dashboard layout in a browser window on a purple field, with a glass card above it that shows the review step. Under it:
 
-- **How it works.** Add recipients, choose a token, review, approve.
-- **The guarantees.** Non-custodial, one failure stays one failure, a public record. It links both live contracts on the Monad explorer and states they are unaudited.
+- **How it works.** Four cards: add recipients, choose a token, review, approve. Each ends in a small document row of real facts.
+- **The guarantees.** Three cards: non-custodial, one failure stays one failure, a public record. A contracts card lists both live addresses in full, links the Monad explorer and marks them unaudited.
 - **FAQ.** Six short answers.
-- **Closing band.** One button to connect a wallet.
+- **Closing band.** A glass card on the purple field with one button to connect a wallet.
 
 It shows no sample data, logos, testimonials or counts. Values in the dashboard picture are dashes. Scheduled runs are marked as not live.
 
 ## Design
 
-The landing page and the dashboard follow [DESIGN.md](DESIGN.md) (v4). White and one purple, `#6D5EF7`. Two typefaces: Instrument Serif for landing headlines and the wordmark, Geist for everything else, with the dashboard in Geist only. The dashboard is a framed shell with a sidebar, a purple page header on each page, flat bordered panels, status as text with a dot, and tabular figures. Nothing lifts, glows or casts a shadow.
+The landing page and the dashboard follow [DESIGN.md](DESIGN.md) (v4). White and one purple, `#6D5EF7`. Two typefaces: Instrument Serif for landing headlines and the wordmark, Geist for everything else, with the dashboard in Geist only. The dashboard is a framed shell with a sidebar, a purple page header on each page, flat bordered panels, status as text with a dot, and tabular figures. Cards are flat and change border colour on hover. Glass is used in two places, both on the purple field, and never on white.
 
 ## Documentation
 

@@ -229,3 +229,24 @@
 .brand-field {
   background: linear-gradient(160deg, #4a3cc4 0%, #6d5ef7 45%, #8b7cff 75%, #b9afff 100%);
 }
+
+/* Glass: used only on the brand field, never on white. Blur is applied from
+   768px up, so phones get a plain translucent panel. White text on the field
+   stays at 4.7:1 or better (the glass sits on the darker stops). */
+.brand-field-deep {
+  background: linear-gradient(160deg, #3f32b0 0%, #4a3cc4 40%, #5a4ce0 75%, #6d5ef7 100%);
+}
+
+.glass-card {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+@media (min-width: 768px) {
+  .glass-card {
+    background: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+}

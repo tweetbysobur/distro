@@ -15,10 +15,15 @@ export function ProductFrame() {
   ];
   const counts = ["Total", "Scheduled", "In flight", "Completed", "Needs attention", "Drafts"];
   return (
-    <div className="brand-field overflow-hidden rounded-t-3xl px-4 pt-10 sm:px-12 sm:pt-16">
+    <div className="brand-field relative isolate overflow-hidden rounded-t-3xl px-4 pt-6 sm:px-12 sm:pt-10">
+      <DistroMark
+        decorative
+        className="pointer-events-none absolute -top-16 right-4 -z-10 h-72 w-auto text-white opacity-[0.1] sm:right-24"
+      />
+      <ReviewGlass />
       <div
         aria-hidden
-        className="mx-auto max-w-4xl overflow-hidden rounded-t-2xl border border-white/30 bg-background shadow-[0_24px_64px_-24px_rgba(35,24,120,0.5)]"
+        className="mx-auto mt-6 max-w-4xl overflow-hidden rounded-t-2xl border border-white/30 bg-background shadow-[0_24px_64px_-24px_rgba(35,24,120,0.5)]"
       >
         <div className="flex items-center gap-2 border-b border-border-soft px-4 py-3">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
@@ -76,6 +81,30 @@ export function ProductFrame() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The review step as a document on a glass card. Values that depend on the
+ * user's list are dashes; the network is the one fact that is always true. */
+function ReviewGlass() {
+  const rows = [
+    ["Recipients", "—"],
+    ["Total", "—"],
+    ["Network", "Monad Mainnet"],
+    ["Gas estimate", "—"],
+  ];
+  return (
+    <div className="glass-card mx-auto max-w-4xl rounded-2xl px-5 py-4 text-primary-foreground">
+      <p className="text-xs font-medium text-primary-foreground/85">Review before you approve</p>
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+        {rows.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-xs text-primary-foreground/80">{k}</dt>
+            <dd className="num mt-0.5 font-mono text-sm">{v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

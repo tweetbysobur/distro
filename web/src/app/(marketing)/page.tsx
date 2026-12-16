@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { Status } from "@/components/ui/status";
 import { ConnectWalletButton } from "@/components/auth/connect-wallet-button";
 import { DistroMark } from "@/components/brand/distro-mark";
 import { LandingNav } from "@/components/landing/landing-nav";
@@ -89,43 +90,71 @@ function Hero() {
   );
 }
 
-const STEPS = [
+/** One card style for the whole page: white, 1px border, 16px radius, flat.
+ * Hover changes the border colour only. */
+const CARD =
+  "flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-border-strong";
+
+type Step = { title: string; body: string; detail: [string, string][] };
+
+const STEPS: Step[] = [
   {
     title: "Add recipients",
     body: "Upload a CSV or paste a list. Every address is checked and duplicates are flagged before you commit.",
+    detail: [["Format", "address,amount"]],
   },
   {
     title: "Choose a token",
     body: "Any ERC-20 by address, or native MON. Your balance shows before you send.",
+    detail: [["Listed", "MON, WMON, USDC, USDT0, AUSD, WETH, WBTC"]],
   },
   {
     title: "Review",
     body: "See the recipient count, the total and the gas estimate. Nothing sends until you approve.",
+    detail: [
+      ["Recipients", "—"],
+      ["Total", "—"],
+      ["Gas estimate", "—"],
+    ],
   },
   {
     title: "Approve",
     body: "Distro sends the batches from your wallet and records each payment. Every transaction links to the block explorer.",
+    detail: [
+      ["Network", "Monad Mainnet"],
+      ["Transaction", "—"],
+    ],
   },
 ];
 
 function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-6">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.3fr]">
-        <div>
-          <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
+      <div className="mx-auto w-full max-w-6xl px-6 py-28">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="max-w-xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
             From a list of addresses to everyone paid
           </h2>
-          <p className="mt-5 max-w-sm text-charcoal-muted">
+          <p className="max-w-sm text-charcoal-muted">
             Scheduled runs are not live yet. They need the escrow contract, which waits on an
             external audit.
           </p>
         </div>
-        <ol className="flex flex-col divide-y divide-border-soft border-y border-border-soft">
-          {STEPS.map((s) => (
-            <li key={s.title} className="py-6">
-              <h3 className="text-lg font-semibold tracking-tight">{s.title}</h3>
-              <p className="mt-1.5 max-w-lg text-charcoal-muted">{s.body}</p>
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((st) => (
+            <li key={st.title} className="flex">
+              <article className={`${CARD} w-full`}>
+                <h3 className="text-lg font-semibold tracking-tight">{st.title}</h3>
+                <p className="mt-2 text-sm text-charcoal-muted">{st.body}</p>
+                <dl className="mt-auto flex flex-col gap-1.5 border-t border-border-soft pt-4 text-xs">
+                  {st.detail.map(([k, v]) => (
+                    <div key={k} className="flex items-baseline justify-between gap-4">
+                      <dt className="shrink-0 text-muted-foreground">{k}</dt>
+                      <dd className="num text-right font-mono text-foreground">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
             </li>
           ))}
         </ol>
@@ -149,33 +178,54 @@ const FACTS = [
   },
 ];
 
+const CONTRACTS = [
+  { name: "Multisend", note: "ERC-20", address: MULTISEND },
+  { name: "MultisendNative", note: "Native MON", address: MULTISEND_NATIVE },
+];
+
 function Security() {
   return (
     <section id="security" className="scroll-mt-6 bg-canvas">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
-        <h2 className="max-w-2xl font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
+        <h2 className="max-w-2xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           The guarantees live in the contracts
         </h2>
-        <dl className="mt-14 grid gap-10 sm:grid-cols-3">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-3">
           {FACTS.map((f) => (
-            <div key={f.title}>
-              <dt className="text-lg font-semibold tracking-tight">{f.title}</dt>
-              <dd className="mt-2 text-charcoal-muted">{f.body}</dd>
-            </div>
+            <li key={f.title} className="flex">
+              <article className={`${CARD} w-full`}>
+                <h3 className="text-lg font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-2 text-sm text-charcoal-muted">{f.body}</p>
+              </article>
+            </li>
           ))}
-        </dl>
-        <div className="mt-14 border-t border-border pt-6 text-sm text-charcoal-muted">
-          <p>
-            Multisend and MultisendNative are live on Monad mainnet and have not been audited. The
-            escrow contract for scheduling is not deployed.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
-            <ExternalLinkText href={`${EXPLORER}/${MULTISEND}`}>Multisend 0xd9C7…4538</ExternalLinkText>
-            <ExternalLinkText href={`${EXPLORER}/${MULTISEND_NATIVE}`}>
-              MultisendNative 0x856C…15b4
-            </ExternalLinkText>
-            <ExternalLinkText href={REPO}>Source code</ExternalLinkText>
+        </ul>
+
+        <div className="mt-4 rounded-2xl border border-border bg-background">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 pt-5 pb-4">
+            <h3 className="text-[15px] font-semibold">Live contracts</h3>
+            <Status tone="warning">Unaudited</Status>
           </div>
+          <ul className="divide-y divide-border-soft border-t border-border-soft">
+            {CONTRACTS.map((c) => (
+              <li
+                key={c.name}
+                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-4"
+              >
+                <div>
+                  <p className="text-sm font-medium">{c.name}</p>
+                  <p className="text-xs text-muted-foreground">{c.note}, Monad Mainnet</p>
+                </div>
+                <ExternalLinkText href={`${EXPLORER}/${c.address}`}>
+                  <span className="num font-mono text-xs break-all">{c.address}</span>
+                </ExternalLinkText>
+              </li>
+            ))}
+          </ul>
+          <p className="border-t border-border-soft px-6 py-4 text-xs text-muted-foreground">
+            The escrow contract for scheduling is not deployed.{" "}
+            <ExternalLinkText href={REPO}>Source code</ExternalLinkText>
+          </p>
         </div>
       </div>
     </section>
@@ -191,7 +241,7 @@ function ExternalLinkText({ href, children }: { href: string; children: React.Re
       className="inline-flex items-center gap-1.5 text-primary-text hover:underline"
     >
       {children}
-      <ExternalLink className="size-3" />
+      <ExternalLink className="size-3 shrink-0" />
     </a>
   );
 }
@@ -226,13 +276,13 @@ const FAQ = [
 function Faq() {
   return (
     <section id="faq" className="scroll-mt-6">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.3fr]">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.4fr]">
         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           Questions
         </h2>
-        <div className="divide-y divide-border-soft border-y border-border-soft">
+        <div className="rounded-2xl border border-border bg-background px-6">
           {FAQ.map((it) => (
-            <details key={it.q} className="group py-5">
+            <details key={it.q} className="group border-b border-border-soft py-5 last:border-b-0">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
                 {it.q}
                 <span
@@ -242,7 +292,7 @@ function Faq() {
                   +
                 </span>
               </summary>
-              <p className="mt-3 max-w-xl text-charcoal-muted">{it.a}</p>
+              <p className="mt-3 max-w-xl text-sm text-charcoal-muted">{it.a}</p>
             </details>
           ))}
         </div>
@@ -254,16 +304,25 @@ function Faq() {
 function ClosingBand() {
   return (
     <section className="mx-auto w-full max-w-6xl px-0 pb-24 sm:px-6">
-      <div className="brand-field rounded-none px-6 py-20 text-center text-primary-foreground sm:rounded-3xl">
-        <h2 className="mx-auto max-w-2xl font-serif text-[clamp(2.25rem,5vw,4rem)] leading-[1] tracking-[-0.01em] text-balance">
-          Send your first distribution
-        </h2>
-        <div className="mt-9 flex justify-center">
-          <ConnectWalletButton
-            label="Connect wallet"
-            size="lg"
-            className="h-14 rounded-full bg-background px-8 text-base text-primary-text hover:bg-light-purple"
-          />
+      <div className="brand-field-deep relative isolate overflow-hidden px-6 py-16 sm:rounded-3xl sm:py-24">
+        <DistroMark
+          decorative
+          className="pointer-events-none absolute -right-10 -bottom-16 -z-10 h-96 w-auto text-white opacity-[0.1]"
+        />
+        <div className="glass-card mx-auto max-w-xl rounded-3xl px-8 py-12 text-center text-primary-foreground">
+          <h2 className="text-balance font-serif text-[clamp(2.25rem,5vw,3.5rem)] leading-[1] tracking-[-0.01em]">
+            Send your first distribution
+          </h2>
+          <p className="mt-4 text-sm text-primary-foreground/90">
+            Any ERC-20 or native MON, on Monad Mainnet. Nothing sends until you approve.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <ConnectWalletButton
+              label="Connect wallet"
+              size="lg"
+              className="h-14 rounded-full bg-background px-8 text-base text-primary-text hover:bg-light-purple"
+            />
+          </div>
         </div>
       </div>
     </section>
