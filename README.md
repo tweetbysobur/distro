@@ -97,14 +97,14 @@ A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", 
 - **How it works.** Four lavender cards: add recipients, choose a token, review, approve. Each ends in a small document row of real facts.
 - **The guarantees.** Three purple cards: non-custodial, one failure stays one failure, a public record. A white contracts card lists both live addresses in full, links the Monad explorer and marks them unaudited.
 - **FAQ.** Six short answers in a lavender card.
-- **Closing band.** A glass card on the purple field with one button to connect a wallet.
+- **Closing band.** A flat full-width purple band: one headline, one button.
 - **Footer.** Four columns (brand and live status, product, contracts, resources) and a bottom bar with the licence and chain id.
 
 It shows no sample data, logos, testimonials or counts. Values in the dashboard picture are dashes. Scheduled runs are marked as not live.
 
 ## Design
 
-The landing page and the dashboard follow [DESIGN.md](DESIGN.md) (v4). White and one purple, `#6D5EF7`. Two typefaces: Instrument Serif for landing headlines and the wordmark, Geist for everything else, with the dashboard in Geist only. The dashboard is a framed shell with a sidebar, a purple page header on each page, flat bordered panels, status as text with a dot, and tabular figures. Cards are flat and change border colour on hover. Glass is used in two places, both on the purple field, and never on white.
+The landing page and the dashboard follow [DESIGN.md](DESIGN.md) (v4). White and one purple, `#6D5EF7`. Two typefaces: Instrument Serif for landing headlines and the wordmark, Geist for everything else, with the dashboard in Geist only. The dashboard is a framed shell with a sidebar, a purple page header on each page, flat bordered panels, status as text with a dot, and tabular figures. Cards are flat and change border colour on hover. Glass is used once, on the purple field above the product window, and never on white.
 
 ## Documentation
 

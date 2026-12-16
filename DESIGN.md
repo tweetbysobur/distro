@@ -131,7 +131,7 @@ Sections alternate white and lavender (`light-purple`). Cards take the opposite 
 
 ## Glass
 
-Glass (`.glass-card`) appears twice on the landing page: the review card above the product window and the closing call to action. Both sit on the brand field, never on white. Blur applies from 768px up. Phones get a plain translucent panel.
+Glass (`.glass-card`) appears once on the landing page: the review card above the product window, on the brand field, never on white. The closing band is flat: one headline and one button, no watermark. Blur applies from 768px up. Phones get a plain translucent panel.
 
 ## 7. Motion
 

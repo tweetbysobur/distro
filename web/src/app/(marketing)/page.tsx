@@ -305,27 +305,16 @@ function Faq() {
 
 function ClosingBand() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-0 pb-24 sm:px-6">
-      <div className="brand-field-deep relative isolate overflow-hidden px-6 py-16 sm:rounded-3xl sm:py-24">
-        <DistroMark
-          decorative
-          className="pointer-events-none absolute -right-10 -bottom-16 -z-10 h-96 w-auto text-white opacity-[0.1]"
+    <section className="hero-field text-primary-foreground">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-20 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="max-w-xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+          Send your first distribution
+        </h2>
+        <ConnectWalletButton
+          label="Connect wallet"
+          size="lg"
+          className="h-14 shrink-0 self-start rounded-full bg-background px-8 text-base text-primary-text hover:bg-light-purple sm:self-auto"
         />
-        <div className="glass-card mx-auto max-w-xl rounded-3xl px-8 py-12 text-center text-primary-foreground">
-          <h2 className="text-balance font-serif text-[clamp(2.25rem,5vw,3.5rem)] leading-[1] tracking-[-0.01em]">
-            Send your first distribution
-          </h2>
-          <p className="mt-4 text-sm text-primary-foreground/90">
-            Any ERC-20 or native MON, on Monad Mainnet. Nothing sends until you approve.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <ConnectWalletButton
-              label="Connect wallet"
-              size="lg"
-              className="h-14 rounded-full bg-background px-8 text-base text-primary-text hover:bg-light-purple"
-            />
-          </div>
-        </div>
       </div>
     </section>
   );
