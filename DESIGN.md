@@ -1,6 +1,6 @@
 ---
 name: Distro
-description: Distro design system v4. White and lavender, one purple, flat panels, a serif display face on the landing page only.
+description: Distro design system v4. White and lavender, one purple, flat panels, Geist throughout.
 colors:
   background: "#FFFFFF"
   surface: "#FFFFFF"
@@ -105,7 +105,7 @@ Tokens are in the frontmatter. Three surfaces: white `background`, lavender `lig
 ## 3. Typography
 
 - Geist for interface text, Geist Mono for addresses, hashes and amounts. Every figure uses tabular numerals (`.num`).
-- Instrument Serif for display headlines on the landing page only (`font-serif`). Never inside the dashboard.
+- Display headlines on the landing page use Geist 600 at `clamp(2.75rem, 5vw, 4.75rem)`, line height 1.02, tracking -0.035em. No second typeface.
 - Headings 600 weight with negative tracking in the dashboard. Body 1rem or 0.875rem, line height 1.5 to 1.65.
 
 ## 4. Surfaces
@@ -121,9 +121,9 @@ On desktop one framed white panel on a grey surround: sidebar (logo, New distrib
 
 ## 6. Landing page
 
-A centred hero with a serif headline, one primary pill button with an arrow, and the dashboard shown in a browser window on the brand field (`.brand-field`). The window is built from real layout with dashes for values. Sections after the hero: how it works, the guarantees, FAQ, a closing band. Copy comes from what is live today. Scheduled runs are marked as not live. No audit claim, because the contracts are not audited.
+A centred hero with a Geist display headline, one primary pill button with an arrow, and the dashboard shown in a browser window on the brand field (`.brand-field`). The window is built from real layout with dashes for values. Sections after the hero: how it works, the guarantees, FAQ, a closing band. Copy comes from what is live today. Scheduled runs are marked as not live. No audit claim, because the contracts are not audited.
 
-A faint dot texture sits behind the hero only (`.dot-texture`).
+The hero sits on the white to lavender wash (`.hero-wash`). The window chrome uses lavender dots, not red, yellow and green.
 
 ## 7. Motion
 

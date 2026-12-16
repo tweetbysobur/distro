@@ -90,7 +90,7 @@ Both live contracts are stateless and non-custodial by construction: tokens move
 
 ## Design
 
-The dashboard and landing page follow [DESIGN.md](DESIGN.md) (v4). One brand purple, flat bordered panels, a framed app shell with a sidebar, plain-text status with a dot, tabular figures. The landing page is a centred serif hero with the real dashboard layout shown in a browser window, then how it works, the guarantees, FAQ and a closing band. It shows no sample data, logos or counts, and marks scheduling as not live.
+The dashboard and landing page follow [DESIGN.md](DESIGN.md) (v4). One brand purple, flat bordered panels, a framed app shell with a sidebar, plain-text status with a dot, tabular figures. The landing page is a centred hero with the real dashboard layout shown in a browser window, then how it works, the guarantees, FAQ and a closing band. It shows no sample data, logos or counts, and marks scheduling as not live.
 
 ## Documentation
 

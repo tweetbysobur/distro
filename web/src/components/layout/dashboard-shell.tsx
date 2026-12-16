@@ -47,7 +47,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-dvh md:flex md:h-dvh md:items-center md:justify-center md:bg-surface-2/60 md:p-3 lg:p-4">
+    <div className="min-h-dvh md:flex md:h-dvh md:items-center md:justify-center md:bg-lavender/60 md:p-3 lg:p-4">
       <div className="md:flex md:h-full md:max-h-[1040px] md:w-full md:max-w-[1600px] md:gap-3 md:overflow-hidden md:rounded-3xl md:bg-background md:p-3 md:shadow-[0_24px_64px_-32px_rgba(70,56,190,0.25)]">
         <a
           href="#main"

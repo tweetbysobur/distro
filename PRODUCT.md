@@ -26,7 +26,7 @@ The distribution layer teams trust with payroll, because it's boring, correct, a
 
 ## Brand Personality
 
-Precise, trustworthy and restrained (Stripe, Mercury, Linear, Vercel register). Confident about correctness rather than hype. The landing page may carry a large serif headline. The dashboard stays flat and plain. Copy stays honest and calm in error states. See DESIGN.md v4.
+Precise, trustworthy and restrained (Stripe, Mercury, Linear, Vercel register). Confident about correctness rather than hype. The landing page and the dashboard share one type system (Geist). The dashboard stays flat and plain. Copy stays honest and calm in error states. See DESIGN.md v4.
 
 ## Anti-references
 
