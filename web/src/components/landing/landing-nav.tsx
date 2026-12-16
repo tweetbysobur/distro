@@ -15,7 +15,7 @@ export function LandingNav() {
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-6">
         <Link href="/" className="flex items-center gap-2.5 text-primary">
           <DistroMark className="size-6" />
-          <span className="text-[0.95rem] font-semibold tracking-tight text-foreground">Distro</span>
+          <span className="font-serif text-[1.75rem] leading-none text-foreground">Distro</span>
         </Link>
         <nav
           aria-label="Page"

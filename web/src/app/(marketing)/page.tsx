@@ -51,9 +51,9 @@ export default async function MarketingPage({
 
 function Hero() {
   return (
-    <section className="hero-wash">
+    <section className="dot-texture">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-20 text-center sm:pt-28">
-        <h1 className="max-w-4xl text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance">
+        <h1 className="max-w-4xl font-serif text-[clamp(2.75rem,7vw,5.25rem)] leading-[0.98] tracking-[-0.02em] text-balance">
           Pay hundreds of wallets in one transaction
         </h1>
         <p className="mt-6 max-w-xl text-lg text-pretty text-charcoal-muted">
@@ -113,7 +113,7 @@ function HowItWorks() {
     <section id="how-it-works" className="scroll-mt-6">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.3fr]">
         <div>
-          <h2 className="text-[clamp(2rem,3.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance">
+          <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
             From a list of addresses to everyone paid
           </h2>
           <p className="mt-5 max-w-sm text-charcoal-muted">
@@ -153,7 +153,7 @@ function Security() {
   return (
     <section id="security" className="scroll-mt-6 bg-canvas">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
-        <h2 className="max-w-2xl text-[clamp(2rem,3.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance">
+        <h2 className="max-w-2xl font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
           The guarantees live in the contracts
         </h2>
         <dl className="mt-14 grid gap-10 sm:grid-cols-3">
@@ -227,7 +227,7 @@ function Faq() {
   return (
     <section id="faq" className="scroll-mt-6">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.3fr]">
-        <h2 className="text-[clamp(2rem,3.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em]">
+        <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           Questions
         </h2>
         <div className="divide-y divide-border-soft border-y border-border-soft">
@@ -255,7 +255,7 @@ function ClosingBand() {
   return (
     <section className="mx-auto w-full max-w-6xl px-0 pb-24 sm:px-6">
       <div className="brand-field rounded-none px-6 py-20 text-center text-primary-foreground sm:rounded-3xl">
-        <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance">
+        <h2 className="mx-auto max-w-2xl font-serif text-[clamp(2.25rem,5vw,4rem)] leading-[1] tracking-[-0.01em] text-balance">
           Send your first distribution
         </h2>
         <div className="mt-9 flex justify-center">

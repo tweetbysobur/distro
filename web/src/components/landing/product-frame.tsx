@@ -21,9 +21,9 @@ export function ProductFrame() {
         className="mx-auto max-w-4xl overflow-hidden rounded-t-2xl border border-white/30 bg-background shadow-[0_24px_64px_-24px_rgba(35,24,120,0.5)]"
       >
         <div className="flex items-center gap-2 border-b border-border-soft px-4 py-3">
-          <span className="size-2.5 rounded-full bg-border-strong" />
-          <span className="size-2.5 rounded-full bg-border-strong" />
-          <span className="size-2.5 rounded-full bg-border-strong" />
+          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="size-2.5 rounded-full bg-[#febc2e]" />
+          <span className="size-2.5 rounded-full bg-[#28c840]" />
           <span className="mx-auto rounded-lg bg-secondary px-6 py-1 font-mono text-[11px] text-muted-foreground">
             getdistro.vercel.app/dashboard
           </span>
