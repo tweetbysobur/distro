@@ -48,7 +48,9 @@ export function ProductFrame() {
                 <li
                   key={n.label}
                   className={`flex h-9 items-center gap-2.5 rounded-2xl px-2.5 text-xs ${
-                    n.active ? "bg-light-purple font-medium text-primary-text" : "text-charcoal-muted"
+                    n.active
+                      ? "bg-light-purple font-medium text-primary-text"
+                      : "text-charcoal-muted"
                   }`}
                 >
                   <n.icon className="size-3.5" />

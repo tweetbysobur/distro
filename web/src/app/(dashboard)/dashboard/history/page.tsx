@@ -83,7 +83,10 @@ export default async function HistoryPage({
       </nav>
 
       {rows.length === 0 ? (
-        <Panel id="empty" title={group !== "all" ? "Nothing matches this filter" : "No distributions yet"}>
+        <Panel
+          id="empty"
+          title={group !== "all" ? "Nothing matches this filter" : "No distributions yet"}
+        >
           <p className="text-sm text-charcoal-muted">
             {group !== "all"
               ? "Pick a different status, or view all distributions."

@@ -10,13 +10,7 @@
  * soft clicks, confirmation chimes. No assets, no network.
  */
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
@@ -41,8 +35,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 /** 0→1 progress of t across [a,b] */
 const seg = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
-const easeInOut = (x: number) =>
-  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 function sceneIndexAt(t: number) {
   for (let i = SCENES.length - 1; i >= 0; i--) {
@@ -60,9 +53,11 @@ function addr(i: number) {
   let h = 0x9e3779b9 ^ (i * 2654435761);
   const hex = () => {
     // xorshift keeps the low bits noisy (an LCG's low bits degrade to zeros)
-    h ^= h << 13; h >>>= 0;
+    h ^= h << 13;
+    h >>>= 0;
     h ^= h >> 17;
-    h ^= h << 5; h >>>= 0;
+    h ^= h << 5;
+    h >>>= 0;
     return h.toString(16).padStart(8, "0");
   };
   const full = hex() + hex();
@@ -76,8 +71,16 @@ function txHash(i: number) {
   return `0x${a.slice(0, 6)}…${b.slice(0, 4)}`;
 }
 const AMOUNTS = [
-  "1,250.00", "840.00", "2,400.00", "615.50", "1,975.00",
-  "530.00", "3,120.00", "1,088.25", "760.00", "1,500.00",
+  "1,250.00",
+  "840.00",
+  "2,400.00",
+  "615.50",
+  "1,975.00",
+  "530.00",
+  "3,120.00",
+  "1,088.25",
+  "760.00",
+  "1,500.00",
 ];
 
 /* ------------------------------------------------------------------ */
@@ -96,18 +99,20 @@ function createAudio() {
   // One calm chord per scene — Ab-major-ish pads drifting upward, resolving home.
   const CHORDS: number[][] = [
     [138.59, 207.65, 261.63], // problem — slightly tense
-    [130.81, 196.0, 329.63],  // insight — opens up
-    [174.61, 220.0, 261.63],  // reveal
-    [146.83, 220.0, 293.66],  // workflow
+    [130.81, 196.0, 329.63], // insight — opens up
+    [174.61, 220.0, 261.63], // reveal
+    [146.83, 220.0, 293.66], // workflow
     [164.81, 246.94, 329.63], // execution — lifted
     [174.61, 261.63, 349.23], // use cases
-    [196.0, 246.94, 293.66],  // monad
-    [130.81, 196.0, 261.63],  // closing — home
+    [196.0, 246.94, 293.66], // monad
+    [130.81, 196.0, 261.63], // closing — home
   ];
 
   const ensure = () => {
     if (ctx) return ctx;
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AC =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     ctx = new AC();
     master = ctx.createGain();
     master.gain.value = muted ? 0 : 0.55;
@@ -283,7 +288,13 @@ function Fade({
   );
 }
 
-function StatusPill({ tone, children }: { tone: "scheduled" | "executing" | "completed"; children: React.ReactNode }) {
+function StatusPill({
+  tone,
+  children,
+}: {
+  tone: "scheduled" | "executing" | "completed";
+  children: React.ReactNode;
+}) {
   const styles = {
     scheduled: { color: "#5646D6", background: "#F4F1FF" },
     executing: { color: "#5646D6", background: "#EFEAFF" },
@@ -304,7 +315,13 @@ function Check({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden>
       <circle cx="8" cy="8" r="8" fill="#E8F7EF" />
-      <path d="M4.5 8.2l2.3 2.3 4.7-5" stroke="#1B8A5A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M4.5 8.2l2.3 2.3 4.7-5"
+        stroke="#1B8A5A"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -331,7 +348,7 @@ function Cursor({ x, y, click }: { x: number; y: number; click: boolean }) {
       <AnimatePresence>
         {click && (
           <motion.div
-            className="absolute -left-3 -top-3 size-12 rounded-full"
+            className="absolute -top-3 -left-3 size-12 rounded-full"
             style={{ border: "2px solid rgba(109,94,247,0.5)" }}
             initial={{ scale: 0.3, opacity: 1 }}
             animate={{ scale: 1.4, opacity: 0 }}
@@ -364,10 +381,13 @@ function SceneProblem({ t }: { t: number }) {
     { at: 6.8, x: 1210, y: 520, r: 3 },
   ];
   return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}>
+    <div
+      className="absolute inset-0"
+      style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}
+    >
       {/* Spreadsheet */}
       <motion.div
-        className="absolute left-[140px] top-[130px] w-[880px] overflow-hidden rounded-2xl bg-white"
+        className="absolute top-[130px] left-[140px] w-[880px] overflow-hidden rounded-2xl bg-white"
         style={{ boxShadow: SOFT_SHADOW, border: "1px solid #E8E4F7" }}
         initial={{ opacity: 0, y: 26 }}
         animate={{ opacity: 1, y: 0, rotate: chaos * -0.8 }}
@@ -377,13 +397,21 @@ function SceneProblem({ t }: { t: number }) {
           <span className="size-2.5 rounded-full bg-[#E8E4F7]" />
           <span className="size-2.5 rounded-full bg-[#E8E4F7]" />
           <span className="size-2.5 rounded-full bg-[#E8E4F7]" />
-          <span className="ml-3 text-[13px] font-medium text-[#5B6270]">payouts_final_v7_REALLY_FINAL.xlsx</span>
+          <span className="ml-3 text-[13px] font-medium text-[#5B6270]">
+            payouts_final_v7_REALLY_FINAL.xlsx
+          </span>
         </div>
         <div className="grid grid-cols-[52px_1fr_180px_150px] text-[14px]">
           <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 text-[#5B6270]" />
-          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">wallet_address</div>
-          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">amount</div>
-          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">sent?</div>
+          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">
+            wallet_address
+          </div>
+          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">
+            amount
+          </div>
+          <div className="border-b border-[#EFEAFF] bg-[#FAF9FF] px-3 py-2 font-medium text-[#5B6270]">
+            sent?
+          </div>
           {Array.from({ length: rows }).map((_, i) => {
             const copied = t > 0.8 + i * 0.55 && t < 1.6 + i * 0.55;
             return (
@@ -391,7 +419,10 @@ function SceneProblem({ t }: { t: number }) {
                 <div className="border-b border-[#F4F1FF] px-3 py-2 text-[#9aa0ad]">{i + 2}</div>
                 <div
                   className="border-b border-[#F4F1FF] px-3 py-2 font-mono text-[13px] text-[#2a2a33] transition-colors duration-200"
-                  style={{ background: copied ? "#EFEAFF" : "transparent", fontFeatureSettings: "'tnum' 1" }}
+                  style={{
+                    background: copied ? "#EFEAFF" : "transparent",
+                    fontFeatureSettings: "'tnum' 1",
+                  }}
                 >
                   {addr(i)}
                 </div>
@@ -408,38 +439,67 @@ function SceneProblem({ t }: { t: number }) {
       </motion.div>
 
       {/* Copied toast */}
-      <Fade show={t > 1.2 && t < 4.2} y={8} d={0.35} className="absolute left-[420px] top-[92px]">
-        <div className="rounded-full bg-white px-4 py-1.5 text-[13px] font-medium text-[#5646D6]" style={{ boxShadow: SOFT_SHADOW }}>
+      <Fade show={t > 1.2 && t < 4.2} y={8} d={0.35} className="absolute top-[92px] left-[420px]">
+        <div
+          className="rounded-full bg-white px-4 py-1.5 text-[13px] font-medium text-[#5646D6]"
+          style={{ boxShadow: SOFT_SHADOW }}
+        >
           Address copied — again
         </div>
       </Fade>
 
       {/* Wallet sign popups piling up */}
       {popups.map((p, i) => (
-        <Fade key={i} show={t > p.at} y={30} d={0.55} className="absolute" style={{ left: p.x, top: p.y }}>
+        <Fade
+          key={i}
+          show={t > p.at}
+          y={30}
+          d={0.55}
+          className="absolute"
+          style={{ left: p.x, top: p.y }}
+        >
           <div
             className="w-[330px] rounded-2xl bg-white p-5"
-            style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7", transform: `rotate(${p.r}deg)` }}
+            style={{
+              boxShadow: CARD_SHADOW,
+              border: "1px solid #E8E4F7",
+              transform: `rotate(${p.r}deg)`,
+            }}
           >
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-semibold text-[#2a2a33]">Confirm transaction</span>
               <span className="text-[12px] text-[#5B6270]">{i + 1} of 247</span>
             </div>
             <div className="mt-2 font-mono text-[12.5px] text-[#5B6270]">{addr(i + 20)}</div>
-            <div className="mt-1 font-mono text-[13px] text-[#2a2a33]">{AMOUNTS[(i + 2) % AMOUNTS.length]} MON</div>
+            <div className="mt-1 font-mono text-[13px] text-[#2a2a33]">
+              {AMOUNTS[(i + 2) % AMOUNTS.length]} MON
+            </div>
             <div className="mt-3 flex gap-2">
-              <div className="flex-1 rounded-xl bg-[#6D5EF7] py-2 text-center text-[13px] font-medium text-white">Sign</div>
-              <div className="flex-1 rounded-xl border border-[#E8E4F7] py-2 text-center text-[13px] font-medium text-[#5B6270]">Reject</div>
+              <div className="flex-1 rounded-xl bg-[#6D5EF7] py-2 text-center text-[13px] font-medium text-white">
+                Sign
+              </div>
+              <div className="flex-1 rounded-xl border border-[#E8E4F7] py-2 text-center text-[13px] font-medium text-[#5B6270]">
+                Reject
+              </div>
             </div>
           </div>
         </Fade>
       ))}
 
       {/* Status-checking tab */}
-      <Fade show={t > 4.6} y={26} d={0.6} className="absolute left-[210px] top-[690px]">
-        <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3.5" style={{ boxShadow: SOFT_SHADOW, border: "1px solid #E8E4F7", transform: "rotate(-1.2deg)" }}>
+      <Fade show={t > 4.6} y={26} d={0.6} className="absolute top-[690px] left-[210px]">
+        <div
+          className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3.5"
+          style={{
+            boxShadow: SOFT_SHADOW,
+            border: "1px solid #E8E4F7",
+            transform: "rotate(-1.2deg)",
+          }}
+        >
           <span className="size-2 animate-pulse rounded-full bg-[#9A6B00]" />
-          <span className="text-[14px] text-[#2a2a33]">explorer — did payment 61 land? checking manually…</span>
+          <span className="text-[14px] text-[#2a2a33]">
+            explorer — did payment 61 land? checking manually…
+          </span>
         </div>
       </Fade>
 
@@ -479,7 +539,7 @@ function SceneInsight({ t }: { t: number }) {
   return (
     <div className="absolute inset-0 bg-white">
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           width: 2600 * light,
           height: 2600 * light,
@@ -507,7 +567,9 @@ function SceneInsight({ t }: { t: number }) {
             <DistroMark size={84} />
           </motion.div>
           <div>
-            <div className="text-[76px] font-semibold leading-none tracking-[-0.035em] text-[#2a2a33]">Distro</div>
+            <div className="text-[76px] leading-none font-semibold tracking-[-0.035em] text-[#2a2a33]">
+              Distro
+            </div>
             <div className="mt-4 text-[24px] font-medium tracking-[-0.01em] text-[#5B6270]">
               Onchain Distribution Engine
             </div>
@@ -522,7 +584,13 @@ function SceneInsight({ t }: { t: number }) {
 /* App frame used by scenes 3 & 5                                      */
 /* ------------------------------------------------------------------ */
 
-function AppFrame({ children, active = "Distributions" }: { children: React.ReactNode; active?: string }) {
+function AppFrame({
+  children,
+  active = "Distributions",
+}: {
+  children: React.ReactNode;
+  active?: string;
+}) {
   return (
     <div
       className="mx-auto h-[880px] w-[1560px] overflow-hidden rounded-[28px] bg-white"
@@ -545,7 +613,9 @@ function AppFrame({ children, active = "Distributions" }: { children: React.Reac
         <div className="w-[250px] border-r border-[#F0EDFB] px-5 py-6">
           <div className="flex items-center gap-2.5 px-2">
             <DistroMark size={30} />
-            <span className="text-[17px] font-semibold tracking-[-0.02em] text-[#2a2a33]">Distro</span>
+            <span className="text-[17px] font-semibold tracking-[-0.02em] text-[#2a2a33]">
+              Distro
+            </span>
           </div>
           <div className="mt-8 flex flex-col gap-1">
             {["Distributions", "Recipients", "Activity", "Settings"].map((item) => (
@@ -579,7 +649,10 @@ function AppFrame({ children, active = "Distributions" }: { children: React.Reac
 
 function SceneReveal({ t }: { t: number }) {
   return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}>
+    <div
+      className="absolute inset-0"
+      style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}
+    >
       <motion.div
         className="pt-[54px]"
         initial={{ scale: 1.12, y: 60, opacity: 0 }}
@@ -589,10 +662,17 @@ function SceneReveal({ t }: { t: number }) {
         <AppFrame>
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[28px] font-semibold tracking-[-0.02em] text-[#2a2a33]">Distributions</div>
-              <div className="mt-1 text-[14px] text-[#5B6270]">Everything you send, in one place.</div>
+              <div className="text-[28px] font-semibold tracking-[-0.02em] text-[#2a2a33]">
+                Distributions
+              </div>
+              <div className="mt-1 text-[14px] text-[#5B6270]">
+                Everything you send, in one place.
+              </div>
             </div>
-            <div className="rounded-2xl bg-[#6D5EF7] px-5 py-2.5 text-[14px] font-medium text-white" style={{ boxShadow: "0 6px 18px rgba(109,94,247,0.35)" }}>
+            <div
+              className="rounded-2xl bg-[#6D5EF7] px-5 py-2.5 text-[14px] font-medium text-white"
+              style={{ boxShadow: "0 6px 18px rgba(109,94,247,0.35)" }}
+            >
               Create distribution
             </div>
           </div>
@@ -609,7 +689,9 @@ function SceneReveal({ t }: { t: number }) {
                 <div className="text-[22px] font-semibold tracking-[-0.02em] text-[#2a2a33]">
                   Monthly Contributor Payroll
                 </div>
-                <div className="mt-1.5 text-[14px] text-[#5B6270]">Recurring · created by 0x7bA4…f21D</div>
+                <div className="mt-1.5 text-[14px] text-[#5B6270]">
+                  Recurring · created by 0x7bA4…f21D
+                </div>
               </div>
               <StatusPill tone="scheduled">Scheduled</StatusPill>
             </div>
@@ -627,7 +709,10 @@ function SceneReveal({ t }: { t: number }) {
                   transition={{ duration: 0.7, ease: EASE, delay: 1.7 + i * 0.15 }}
                 >
                   <div className="text-[12.5px] font-medium text-[#5B6270]">{s.label}</div>
-                  <div className="mt-1 font-mono text-[19px] font-medium text-[#2a2a33]" style={{ fontFeatureSettings: "'tnum' 1" }}>
+                  <div
+                    className="mt-1 font-mono text-[19px] font-medium text-[#2a2a33]"
+                    style={{ fontFeatureSettings: "'tnum' 1" }}
+                  >
                     {s.value}
                   </div>
                 </motion.div>
@@ -635,7 +720,9 @@ function SceneReveal({ t }: { t: number }) {
             </div>
             <div className="mt-6 flex items-center justify-between rounded-2xl border border-[#EFEAFF] px-5 py-3.5">
               <span className="text-[13.5px] text-[#5B6270]">Total</span>
-              <span className="font-mono text-[16px] font-medium text-[#2a2a33]">184,250.00 MON</span>
+              <span className="font-mono text-[16px] font-medium text-[#2a2a33]">
+                184,250.00 MON
+              </span>
             </div>
           </motion.div>
 
@@ -646,7 +733,10 @@ function SceneReveal({ t }: { t: number }) {
             transition={{ delay: 2.4, duration: 0.8 }}
           >
             {["Hackathon Prizes — Completed", "Community Rewards S2 — Draft"].map((titleText) => (
-              <div key={titleText} className="flex-1 rounded-2xl border border-[#E8E4F7] bg-white px-6 py-4 text-[14px] text-[#5B6270]">
+              <div
+                key={titleText}
+                className="flex-1 rounded-2xl border border-[#E8E4F7] bg-white px-6 py-4 text-[14px] text-[#5B6270]"
+              >
                 {titleText}
               </div>
             ))}
@@ -671,14 +761,16 @@ const STEP_TIMES = [0, 3.2, 6.6, 11.2, 14.4, 17.2, 19.6]; // local starts of ste
 const STEP_LABELS = ["Create", "Import", "Schedule", "Approve"];
 
 function SceneWorkflow({ t }: { t: number }) {
-  const step =
-    STEP_TIMES.reduce((acc, s, i) => (t >= s ? i : acc), 0);
+  const step = STEP_TIMES.reduce((acc, s, i) => (t >= s ? i : acc), 0);
 
   // Which side-rail word is active
   const railActive = step <= 1 ? 0 : step === 2 ? 1 : step <= 4 ? 2 : 3;
 
   const NAME = "Monthly Contributor Payroll";
-  const typed = NAME.slice(0, Math.floor(seg(t, STEP_TIMES[1] + 0.5, STEP_TIMES[2] - 0.6) * NAME.length));
+  const typed = NAME.slice(
+    0,
+    Math.floor(seg(t, STEP_TIMES[1] + 0.5, STEP_TIMES[2] - 0.6) * NAME.length),
+  );
 
   const count = Math.round(247 * easeInOut(seg(t, STEP_TIMES[2] + 1.6, STEP_TIMES[3] - 0.8)));
 
@@ -696,9 +788,12 @@ function SceneWorkflow({ t }: { t: number }) {
   const clicking = clickAt[step] > 0 && lt > clickAt[step] && lt < clickAt[step] + 0.35;
 
   return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#ffffff 30%,#f4f1ff 100%)" }}>
+    <div
+      className="absolute inset-0"
+      style={{ background: "linear-gradient(180deg,#ffffff 30%,#f4f1ff 100%)" }}
+    >
       {/* Side rail */}
-      <div className="absolute left-[150px] top-1/2 -translate-y-1/2">
+      <div className="absolute top-1/2 left-[150px] -translate-y-1/2">
         <Fade show={t > 0.6} y={18}>
           <div className="text-[15px] font-medium text-[#5B6270]">The workflow</div>
           <div className="mt-5 flex flex-col gap-4">
@@ -710,7 +805,11 @@ function SceneWorkflow({ t }: { t: number }) {
                     i < railActive
                       ? { background: "#E8F7EF", color: "#1B8A5A" }
                       : i === railActive
-                        ? { background: "#6D5EF7", color: "#fff", boxShadow: "0 6px 16px rgba(109,94,247,0.4)" }
+                        ? {
+                            background: "#6D5EF7",
+                            color: "#fff",
+                            boxShadow: "0 6px 16px rgba(109,94,247,0.4)",
+                          }
                         : { background: "#F4F1FF", color: "#5B6270" }
                   }
                 >
@@ -729,7 +828,7 @@ function SceneWorkflow({ t }: { t: number }) {
       </div>
 
       {/* Floating panel */}
-      <div className="absolute left-[560px] top-1/2 w-[880px] -translate-y-1/2">
+      <div className="absolute top-1/2 left-[560px] w-[880px] -translate-y-1/2">
         <motion.div
           className="relative min-h-[460px] rounded-[28px] bg-white p-10"
           style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7" }}
@@ -740,7 +839,11 @@ function SceneWorkflow({ t }: { t: number }) {
           <AnimatePresence mode="wait">
             {/* Step 1 — create button */}
             {step === 0 && (
-              <motion.div key="s0" {...panelStep} className="flex min-h-[380px] flex-col items-center justify-center gap-6">
+              <motion.div
+                key="s0"
+                {...panelStep}
+                className="flex min-h-[380px] flex-col items-center justify-center gap-6"
+              >
                 <div className="text-[15px] text-[#5B6270]">Start from zero</div>
                 <motion.div
                   className="rounded-2xl bg-[#6D5EF7] px-8 py-4 text-[18px] font-medium text-white"
@@ -756,14 +859,19 @@ function SceneWorkflow({ t }: { t: number }) {
             {step === 1 && (
               <motion.div key="s1" {...panelStep}>
                 <PanelHeading step="Step 1 of 5" title="Name your distribution" />
-                <div className="mt-8 rounded-2xl border-2 border-[#6D5EF7] bg-white px-6 py-5" style={{ boxShadow: "0 0 0 4px rgba(109,94,247,0.12)" }}>
+                <div
+                  className="mt-8 rounded-2xl border-2 border-[#6D5EF7] bg-white px-6 py-5"
+                  style={{ boxShadow: "0 0 0 4px rgba(109,94,247,0.12)" }}
+                >
                   <div className="text-[12.5px] font-medium text-[#5646D6]">Distribution name</div>
                   <div className="mt-1 flex items-center text-[22px] font-medium text-[#2a2a33]">
                     {typed}
                     <span className="ml-0.5 h-[26px] w-[2px] animate-pulse bg-[#6D5EF7]" />
                   </div>
                 </div>
-                <div className="mt-4 text-[13.5px] text-[#5B6270]">Recipients will see nothing — Distro pushes tokens straight to their wallets.</div>
+                <div className="mt-4 text-[13.5px] text-[#5B6270]">
+                  Recipients will see nothing — Distro pushes tokens straight to their wallets.
+                </div>
               </motion.div>
             )}
 
@@ -774,7 +882,11 @@ function SceneWorkflow({ t }: { t: number }) {
                 <div className="mt-7 rounded-2xl border-2 border-dashed border-[#C9C0F5] bg-[#FAF9FF] px-8 py-8 text-center">
                   <AnimatePresence mode="wait">
                     {lt < 1.4 ? (
-                      <motion.div key="drop" exit={{ opacity: 0, y: -10 }} className="text-[15px] text-[#5B6270]">
+                      <motion.div
+                        key="drop"
+                        exit={{ opacity: 0, y: -10 }}
+                        className="text-[15px] text-[#5B6270]"
+                      >
                         Drop a CSV of addresses and amounts
                       </motion.div>
                     ) : (
@@ -786,10 +898,16 @@ function SceneWorkflow({ t }: { t: number }) {
                         className="mx-auto flex w-[420px] items-center gap-4 rounded-2xl bg-white px-5 py-4 text-left"
                         style={{ boxShadow: SOFT_SHADOW, border: "1px solid #E8E4F7" }}
                       >
-                        <div className="flex size-11 items-center justify-center rounded-xl bg-[#F4F1FF] font-mono text-[11px] font-semibold text-[#5646D6]">CSV</div>
+                        <div className="flex size-11 items-center justify-center rounded-xl bg-[#F4F1FF] font-mono text-[11px] font-semibold text-[#5646D6]">
+                          CSV
+                        </div>
                         <div className="flex-1">
-                          <div className="text-[15px] font-medium text-[#2a2a33]">contributors_july.csv</div>
-                          <div className="text-[12.5px] text-[#5B6270]">addresses + amounts · validated</div>
+                          <div className="text-[15px] font-medium text-[#2a2a33]">
+                            contributors_july.csv
+                          </div>
+                          <div className="text-[12.5px] text-[#5B6270]">
+                            addresses + amounts · validated
+                          </div>
                         </div>
                         <Check size={22} />
                       </motion.div>
@@ -798,12 +916,19 @@ function SceneWorkflow({ t }: { t: number }) {
                 </div>
                 <div className="mt-7 flex items-end justify-between">
                   <div>
-                    <div className="text-[13px] font-medium text-[#5B6270]">Recipients imported</div>
-                    <div className="font-mono text-[56px] font-semibold leading-none tracking-[-0.02em] text-[#2a2a33]" style={{ fontFeatureSettings: "'tnum' 1" }}>
+                    <div className="text-[13px] font-medium text-[#5B6270]">
+                      Recipients imported
+                    </div>
+                    <div
+                      className="font-mono text-[56px] leading-none font-semibold tracking-[-0.02em] text-[#2a2a33]"
+                      style={{ fontFeatureSettings: "'tnum' 1" }}
+                    >
                       {count}
                     </div>
                   </div>
-                  <div className="text-[14px] text-[#1B8A5A]">{count === 247 ? "247 valid addresses · 0 duplicates" : "validating…"}</div>
+                  <div className="text-[14px] text-[#1B8A5A]">
+                    {count === 247 ? "247 valid addresses · 0 duplicates" : "validating…"}
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -812,7 +937,10 @@ function SceneWorkflow({ t }: { t: number }) {
             {step === 3 && (
               <motion.div key="s3" {...panelStep}>
                 <PanelHeading step="Step 3 of 5" title="Select a token" />
-                <div className="mt-8 rounded-2xl border border-[#E8E4F7] bg-white" style={{ boxShadow: SOFT_SHADOW }}>
+                <div
+                  className="mt-8 rounded-2xl border border-[#E8E4F7] bg-white"
+                  style={{ boxShadow: SOFT_SHADOW }}
+                >
                   {[
                     { sym: "MON", name: "Monad", bal: "212,400.18", pick: true },
                     { sym: "USDC", name: "USD Coin", bal: "48,090.00", pick: false },
@@ -825,7 +953,10 @@ function SceneWorkflow({ t }: { t: number }) {
                         className="flex items-center gap-4 border-b border-[#F4F1FF] px-6 py-4 transition-colors duration-300 last:border-0"
                         style={{ background: selected ? "#F4F1FF" : "transparent" }}
                       >
-                        <div className="flex size-10 items-center justify-center rounded-full text-[12px] font-semibold" style={{ background: "#EFEAFF", color: "#5646D6" }}>
+                        <div
+                          className="flex size-10 items-center justify-center rounded-full text-[12px] font-semibold"
+                          style={{ background: "#EFEAFF", color: "#5646D6" }}
+                        >
                           {tok.sym.slice(0, 1)}
                         </div>
                         <div className="flex-1">
@@ -834,7 +965,10 @@ function SceneWorkflow({ t }: { t: number }) {
                         </div>
                         <div className="font-mono text-[14px] text-[#5B6270]">{tok.bal}</div>
                         {selected && (
-                          <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                          <motion.div
+                            initial={{ scale: 0.4, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                          >
                             <Check size={22} />
                           </motion.div>
                         )}
@@ -858,12 +992,17 @@ function SceneWorkflow({ t }: { t: number }) {
                     className="rounded-2xl px-6 py-5 transition-all duration-300"
                     style={
                       lt > 2.1
-                        ? { border: "2px solid #6D5EF7", boxShadow: "0 0 0 4px rgba(109,94,247,0.12)" }
+                        ? {
+                            border: "2px solid #6D5EF7",
+                            boxShadow: "0 0 0 4px rgba(109,94,247,0.12)",
+                          }
                         : { border: "1px solid #E8E4F7" }
                     }
                   >
                     <div className="text-[12.5px] font-medium text-[#5B6270]">Time</div>
-                    <div className="mt-1 font-mono text-[22px] font-medium text-[#2a2a33]">10:00 UTC</div>
+                    <div className="mt-1 font-mono text-[22px] font-medium text-[#2a2a33]">
+                      10:00 UTC
+                    </div>
                   </div>
                 </div>
                 <div className="mt-5 flex items-center gap-2.5 rounded-2xl bg-[#F4F1FF] px-5 py-3.5 text-[13.5px] text-[#5646D6]">
@@ -893,7 +1032,12 @@ function SceneWorkflow({ t }: { t: number }) {
                       transition={{ delay: 0.15 + i * 0.12, duration: 0.45, ease: EASE }}
                     >
                       <span className="text-[14px] text-[#5B6270]">{k}</span>
-                      <span className="font-mono text-[15px] font-medium text-[#2a2a33]" style={{ fontFeatureSettings: "'tnum' 1" }}>{v}</span>
+                      <span
+                        className="font-mono text-[15px] font-medium text-[#2a2a33]"
+                        style={{ fontFeatureSettings: "'tnum' 1" }}
+                      >
+                        {v}
+                      </span>
                     </motion.div>
                   ))}
                 </div>
@@ -902,20 +1046,36 @@ function SceneWorkflow({ t }: { t: number }) {
 
             {/* Step 7 — approve */}
             {step === 6 && (
-              <motion.div key="s6" {...panelStep} className="flex min-h-[380px] flex-col items-center justify-center gap-7">
+              <motion.div
+                key="s6"
+                {...panelStep}
+                className="flex min-h-[380px] flex-col items-center justify-center gap-7"
+              >
                 <div className="text-center">
-                  <div className="text-[15px] text-[#5B6270]">One signature covers all 247 payments</div>
-                  <div className="mt-1 font-mono text-[20px] font-medium text-[#2a2a33]">184,250.00 MON · 247 recipients</div>
+                  <div className="text-[15px] text-[#5B6270]">
+                    One signature covers all 247 payments
+                  </div>
+                  <div className="mt-1 font-mono text-[20px] font-medium text-[#2a2a33]">
+                    184,250.00 MON · 247 recipients
+                  </div>
                 </div>
                 <motion.div
                   className="relative rounded-2xl px-10 py-4 text-[18px] font-medium text-white"
-                  style={{ background: lt > 1.6 ? "#1B8A5A" : "#6D5EF7", boxShadow: "0 10px 28px rgba(109,94,247,0.4)", transition: "background 0.4s" }}
+                  style={{
+                    background: lt > 1.6 ? "#1B8A5A" : "#6D5EF7",
+                    boxShadow: "0 10px 28px rgba(109,94,247,0.4)",
+                    transition: "background 0.4s",
+                  }}
                   animate={{ scale: clicking ? 0.96 : 1 }}
                 >
                   {lt > 1.6 ? "Approved ✓" : "Approve distribution"}
                 </motion.div>
                 {lt > 1.9 && (
-                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[14px] text-[#1B8A5A]">
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-[14px] text-[#1B8A5A]"
+                  >
                     Scheduled. Distro takes it from here.
                   </motion.div>
                 )}
@@ -941,7 +1101,9 @@ function PanelHeading({ step, title }: { step: string; title: string }) {
   return (
     <div>
       <div className="text-[13px] font-medium text-[#5646D6]">{step}</div>
-      <div className="mt-1 text-[30px] font-semibold tracking-[-0.02em] text-[#2a2a33]">{title}</div>
+      <div className="mt-1 text-[30px] font-semibold tracking-[-0.02em] text-[#2a2a33]">
+        {title}
+      </div>
     </div>
   );
 }
@@ -955,7 +1117,10 @@ function SceneExecution({ t }: { t: number }) {
   const done = n >= 247;
   const visible = 8;
   return (
-    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}>
+    <div
+      className="absolute inset-0"
+      style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}
+    >
       <motion.div
         className="pt-[54px]"
         initial={{ opacity: 0, y: 34 }}
@@ -965,11 +1130,18 @@ function SceneExecution({ t }: { t: number }) {
         <AppFrame active="Distributions">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[24px] font-semibold tracking-[-0.02em] text-[#2a2a33]">Monthly Contributor Payroll</div>
+              <div className="text-[24px] font-semibold tracking-[-0.02em] text-[#2a2a33]">
+                Monthly Contributor Payroll
+              </div>
               <div className="mt-1 text-[14px] text-[#5B6270]">Executing onchain · Monad</div>
             </div>
             <AnimatePresence mode="wait">
-              <motion.div key={done ? "done" : "run"} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
+              <motion.div
+                key={done ? "done" : "run"}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+              >
                 {done ? (
                   <StatusPill tone="completed">Completed</StatusPill>
                 ) : (
@@ -980,12 +1152,21 @@ function SceneExecution({ t }: { t: number }) {
           </div>
 
           {/* Progress */}
-          <div className="mt-7 rounded-2xl border border-[#E8E4F7] bg-white px-7 py-5" style={{ boxShadow: SOFT_SHADOW }}>
+          <div
+            className="mt-7 rounded-2xl border border-[#E8E4F7] bg-white px-7 py-5"
+            style={{ boxShadow: SOFT_SHADOW }}
+          >
             <div className="flex items-end justify-between">
-              <div className="font-mono text-[40px] font-semibold leading-none tracking-[-0.02em]" style={{ color: done ? "#1B8A5A" : "#2a2a33", fontFeatureSettings: "'tnum' 1" }}>
-                {n}<span className="text-[22px] font-medium text-[#5B6270]">/247</span>
+              <div
+                className="font-mono text-[40px] leading-none font-semibold tracking-[-0.02em]"
+                style={{ color: done ? "#1B8A5A" : "#2a2a33", fontFeatureSettings: "'tnum' 1" }}
+              >
+                {n}
+                <span className="text-[22px] font-medium text-[#5B6270]">/247</span>
               </div>
-              <div className="text-[13.5px] text-[#5B6270]">{done ? "All payments confirmed onchain" : "payments confirmed"}</div>
+              <div className="text-[13.5px] text-[#5B6270]">
+                {done ? "All payments confirmed onchain" : "payments confirmed"}
+              </div>
             </div>
             <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#F4F1FF]">
               <div
@@ -1000,19 +1181,34 @@ function SceneExecution({ t }: { t: number }) {
           </div>
 
           {/* Recipient rows */}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-[#E8E4F7] bg-white" style={{ boxShadow: SOFT_SHADOW }}>
+          <div
+            className="mt-5 overflow-hidden rounded-2xl border border-[#E8E4F7] bg-white"
+            style={{ boxShadow: SOFT_SHADOW }}
+          >
             {Array.from({ length: visible }).map((_, i) => {
               const rowDone = n > (i + 1) * (247 / (visible + 1));
               return (
-                <div key={i} className="flex items-center gap-5 border-b border-[#F4F1FF] px-7 py-[13px] last:border-0">
-                  <div className="w-[180px] font-mono text-[13.5px] text-[#2a2a33]">{addr(i + 3)}</div>
-                  <div className="w-[130px] font-mono text-[13.5px] text-[#2a2a33]" style={{ fontFeatureSettings: "'tnum' 1" }}>
+                <div
+                  key={i}
+                  className="flex items-center gap-5 border-b border-[#F4F1FF] px-7 py-[13px] last:border-0"
+                >
+                  <div className="w-[180px] font-mono text-[13.5px] text-[#2a2a33]">
+                    {addr(i + 3)}
+                  </div>
+                  <div
+                    className="w-[130px] font-mono text-[13.5px] text-[#2a2a33]"
+                    style={{ fontFeatureSettings: "'tnum' 1" }}
+                  >
                     {AMOUNTS[i % AMOUNTS.length]} MON
                   </div>
                   <div className="flex-1 font-mono text-[12.5px] text-[#5646D6]">
                     <AnimatePresence>
                       {rowDone && (
-                        <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+                        <motion.span
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.4 }}
+                        >
                           {txHash(i)}
                         </motion.span>
                       )}
@@ -1021,11 +1217,20 @@ function SceneExecution({ t }: { t: number }) {
                   <div className="flex w-[30px] justify-end">
                     <AnimatePresence mode="wait">
                       {rowDone ? (
-                        <motion.div key="c" initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 400, damping: 20 }}>
+                        <motion.div
+                          key="c"
+                          initial={{ scale: 0.3, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                        >
                           <Check size={20} />
                         </motion.div>
                       ) : (
-                        <motion.div key="s" exit={{ opacity: 0 }} className="size-[18px] animate-spin rounded-full border-2 border-[#EFEAFF] border-t-[#6D5EF7]" />
+                        <motion.div
+                          key="s"
+                          exit={{ opacity: 0 }}
+                          className="size-[18px] animate-spin rounded-full border-2 border-[#EFEAFF] border-t-[#6D5EF7]"
+                        />
                       )}
                     </AnimatePresence>
                   </div>
@@ -1041,7 +1246,8 @@ function SceneExecution({ t }: { t: number }) {
 
       <Fade show={t > 10.6} y={22} blur className="absolute inset-x-0 bottom-[46px] text-center">
         <div className="text-[38px] font-semibold tracking-[-0.03em] text-[#2a2a33]">
-          Every payment tracked. <span className="text-[#5646D6]">Every transaction verifiable.</span>
+          Every payment tracked.{" "}
+          <span className="text-[#5646D6]">Every transaction verifiable.</span>
         </div>
       </Fade>
     </div>
@@ -1062,7 +1268,8 @@ const USE_CASES = [
 ];
 
 function SceneUseCases({ t }: { t: number }) {
-  const cx = 960, cy = 505;
+  const cx = 960,
+    cy = 505;
   return (
     <div
       className="absolute inset-0"
@@ -1075,11 +1282,13 @@ function SceneUseCases({ t }: { t: number }) {
       <svg className="absolute inset-0" width="1920" height="1080" aria-hidden>
         {USE_CASES.map((u, i) => {
           const p = seg(t, 1.4 + i * 0.35, 2.6 + i * 0.35);
-          const tx = u.x + 110, ty = u.y + 34;
+          const tx = u.x + 110,
+            ty = u.y + 34;
           return (
             <line
               key={u.label}
-              x1={cx} y1={cy}
+              x1={cx}
+              y1={cy}
               x2={cx + (tx - cx) * easeOut(p)}
               y2={cy + (ty - cy) * easeOut(p)}
               stroke="rgba(109,94,247,0.28)"
@@ -1091,12 +1300,22 @@ function SceneUseCases({ t }: { t: number }) {
       </svg>
 
       {/* nucleus — mini dashboard */}
-      <Fade show={t > 0.4} y={26} d={1} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div className="w-[400px] rounded-3xl bg-white p-7" style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7" }}>
+      <Fade
+        show={t > 0.4}
+        y={26}
+        d={1}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      >
+        <div
+          className="w-[400px] rounded-3xl bg-white p-7"
+          style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7" }}
+        >
           <div className="flex items-center gap-2.5">
             <DistroMark size={30} />
             <span className="text-[16px] font-semibold text-[#2a2a33]">Distro</span>
-            <span className="ml-auto"><StatusPill tone="completed">Completed</StatusPill></span>
+            <span className="ml-auto">
+              <StatusPill tone="completed">Completed</StatusPill>
+            </span>
           </div>
           <div className="mt-5 flex items-center justify-between rounded-2xl bg-[#FAF9FF] px-5 py-3.5">
             <span className="text-[13.5px] text-[#5B6270]">247 payments</span>
@@ -1107,10 +1326,22 @@ function SceneUseCases({ t }: { t: number }) {
 
       {/* floating use-case cards */}
       {USE_CASES.map((u, i) => (
-        <Fade key={u.label} show={t > 1.6 + i * 0.35} y={30} d={0.9} className="absolute" style={{ left: u.x, top: u.y }}>
+        <Fade
+          key={u.label}
+          show={t > 1.6 + i * 0.35}
+          y={30}
+          d={0.9}
+          className="absolute"
+          style={{ left: u.x, top: u.y }}
+        >
           <motion.div
             animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 5 + i * 0.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+            transition={{
+              duration: 5 + i * 0.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.4,
+            }}
             className="rounded-2xl px-7 py-4 text-[17px] font-medium text-[#2a2a33]"
             style={{
               background: "rgba(255,255,255,0.62)",
@@ -1145,14 +1376,19 @@ function SceneMonad({ t }: { t: number }) {
       <div className="absolute inset-0 scale-[1.04] opacity-[0.16] blur-[3px]">
         <div className="pt-[54px]">
           <AppFrame>
-            <div className="text-[24px] font-semibold text-[#2a2a33]">Monthly Contributor Payroll</div>
+            <div className="text-[24px] font-semibold text-[#2a2a33]">
+              Monthly Contributor Payroll
+            </div>
             <div className="mt-6 h-2.5 w-full rounded-full bg-[#6D5EF7]" />
           </AppFrame>
         </div>
       </div>
       <div
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.92) 30%, rgba(244,241,255,0.95) 100%)" }}
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.92) 30%, rgba(244,241,255,0.95) 100%)",
+        }}
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="flex flex-col items-center gap-4">
@@ -1162,9 +1398,14 @@ function SceneMonad({ t }: { t: number }) {
             </Fade>
           ))}
           <Fade show={t > 5.4} y={20} blur d={1}>
-            <div className="mt-4 flex items-center gap-3 rounded-full bg-white px-7 py-3.5" style={{ boxShadow: SOFT_SHADOW, border: "1px solid #E8E4F7" }}>
+            <div
+              className="mt-4 flex items-center gap-3 rounded-full bg-white px-7 py-3.5"
+              style={{ boxShadow: SOFT_SHADOW, border: "1px solid #E8E4F7" }}
+            >
               <MonadMark size={24} />
-              <span className="text-[22px] font-medium tracking-[-0.01em] text-[#5646D6]">Built on Monad</span>
+              <span className="text-[22px] font-medium tracking-[-0.01em] text-[#5646D6]">
+                Built on Monad
+              </span>
             </div>
           </Fade>
         </div>
@@ -1190,21 +1431,25 @@ function SceneClosing({ t }: { t: number }) {
             transition={{ duration: 1.6, ease: EASE }}
           >
             <div
-              className="absolute left-1/2 top-1/2 size-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{ background: "radial-gradient(circle, rgba(139,124,255,0.22) 0%, transparent 65%)" }}
+              className="absolute top-1/2 left-1/2 size-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(139,124,255,0.22) 0%, transparent 65%)",
+              }}
             />
             <DistroMark size={96} />
           </motion.div>
         </Fade>
         <Fade show={t > 1.6} y={20} blur d={1}>
-          <div className="max-w-[1100px] text-[54px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#2a2a33]">
+          <div className="max-w-[1100px] text-[54px] leading-[1.1] font-semibold tracking-[-0.035em] text-[#2a2a33]">
             One Distribution. Hundreds of Payments.{" "}
             <span className="text-[#5646D6]">One Approval.</span>
           </div>
         </Fade>
         <Fade show={t > 3.8} y={16} d={1}>
           <div className="text-[40px] font-semibold tracking-[-0.03em] text-[#2a2a33]">Distro</div>
-          <div className="mt-2 text-[19px] font-medium text-[#5B6270]">Onchain Distribution Engine</div>
+          <div className="mt-2 text-[19px] font-medium text-[#5B6270]">
+            Onchain Distribution Engine
+          </div>
         </Fade>
         <Fade show={t > 5.2} y={10} d={1} className="absolute bottom-[64px]">
           <div className="flex items-center gap-2 text-[15px] text-[#5B6270]">
@@ -1232,8 +1477,12 @@ const CUES: { at: number; s: "click" | "chime" | "tick" | "whoosh" }[] = [
   { at: 27 + STEP_TIMES[4] + 1.9, s: "click" },
   { at: 27 + STEP_TIMES[6] + 1.4, s: "click" },
   { at: 27 + STEP_TIMES[6] + 1.7, s: "chime" },
-  { at: 49 + 2.5, s: "tick" }, { at: 49 + 3.6, s: "tick" }, { at: 49 + 4.7, s: "tick" },
-  { at: 49 + 5.8, s: "tick" }, { at: 49 + 6.9, s: "tick" }, { at: 49 + 8.0, s: "tick" },
+  { at: 49 + 2.5, s: "tick" },
+  { at: 49 + 3.6, s: "tick" },
+  { at: 49 + 4.7, s: "tick" },
+  { at: 49 + 5.8, s: "tick" },
+  { at: 49 + 6.9, s: "tick" },
+  { at: 49 + 8.0, s: "tick" },
   { at: 49 + 9.3, s: "chime" },
   { at: 83 + 0.6, s: "chime" },
 ];
@@ -1297,7 +1546,6 @@ export function FilmPlayer() {
     setStarted(true);
     setPlaying(true);
     scheduleHide();
-     
   }, [muted]);
 
   const seekTo = (time: number) => {
@@ -1316,7 +1564,12 @@ export function FilmPlayer() {
     scheduleHide();
   };
 
-  useEffect(() => () => { if (hideTimer.current) clearTimeout(hideTimer.current); }, []);
+  useEffect(
+    () => () => {
+      if (hideTimer.current) clearTimeout(hideTimer.current);
+    },
+    [],
+  );
 
   // Keyboard: space play/pause · 1-8 jump to scene · arrows ±5s · M mute · R restart
   useEffect(() => {
@@ -1351,8 +1604,7 @@ export function FilmPlayer() {
   // Stage scaling
   const [scale, setScale] = useState(1);
   useEffect(() => {
-    const onResize = () =>
-      setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
+    const onResize = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
     onResize();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -1360,14 +1612,22 @@ export function FilmPlayer() {
 
   const sceneEl = useMemo(() => {
     switch (scene) {
-      case 0: return <SceneProblem t={local} />;
-      case 1: return <SceneInsight t={local} />;
-      case 2: return <SceneReveal t={local} />;
-      case 3: return <SceneWorkflow t={local} />;
-      case 4: return <SceneExecution t={local} />;
-      case 5: return <SceneUseCases t={local} />;
-      case 6: return <SceneMonad t={local} />;
-      default: return <SceneClosing t={local} />;
+      case 0:
+        return <SceneProblem t={local} />;
+      case 1:
+        return <SceneInsight t={local} />;
+      case 2:
+        return <SceneReveal t={local} />;
+      case 3:
+        return <SceneWorkflow t={local} />;
+      case 4:
+        return <SceneExecution t={local} />;
+      case 5:
+        return <SceneUseCases t={local} />;
+      case 6:
+        return <SceneMonad t={local} />;
+      default:
+        return <SceneClosing t={local} />;
     }
   }, [scene, local]);
 
@@ -1376,12 +1636,12 @@ export function FilmPlayer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 select-none overflow-hidden bg-white font-sans"
+      className="fixed inset-0 z-50 overflow-hidden bg-white font-sans select-none"
       onMouseMove={started ? poke : undefined}
     >
       {/* Stage */}
       <div
-        className="absolute left-1/2 top-1/2"
+        className="absolute top-1/2 left-1/2"
         style={{
           width: 1920,
           height: 1080,
@@ -1403,11 +1663,18 @@ export function FilmPlayer() {
           </AnimatePresence>
         ) : (
           /* Poster */
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-9" style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}>
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-9"
+            style={{ background: "linear-gradient(180deg,#ffffff 0%,#f4f1ff 100%)" }}
+          >
             <DistroMark size={76} />
             <div className="text-center">
-              <div className="text-[58px] font-semibold tracking-[-0.035em] text-[#2a2a33]">The Distro launch film</div>
-              <div className="mt-3 text-[19px] text-[#5B6270]">1:32 · sound on · record full-screen for the 16:9 master</div>
+              <div className="text-[58px] font-semibold tracking-[-0.035em] text-[#2a2a33]">
+                The Distro launch film
+              </div>
+              <div className="mt-3 text-[19px] text-[#5B6270]">
+                1:32 · sound on · record full-screen for the 16:9 master
+              </div>
             </div>
             <button
               onClick={begin}
@@ -1415,7 +1682,10 @@ export function FilmPlayer() {
               style={{ boxShadow: "0 12px 32px rgba(109,94,247,0.4)" }}
             >
               <svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden>
-                <path d="M1.5 2.2v13.6c0 1 1.1 1.6 1.9 1.1l11-6.8c.8-.5.8-1.7 0-2.2l-11-6.8c-.8-.5-1.9.1-1.9 1.1Z" fill="#fff" />
+                <path
+                  d="M1.5 2.2v13.6c0 1 1.1 1.6 1.9 1.1l11-6.8c.8-.5.8-1.7 0-2.2l-11-6.8c-.8-.5-1.9.1-1.9 1.1Z"
+                  fill="#fff"
+                />
               </svg>
               Play film
             </button>
@@ -1433,9 +1703,15 @@ export function FilmPlayer() {
       {started && (
         <div
           className="absolute inset-x-0 bottom-0 z-50 transition-opacity duration-500"
-          style={{ opacity: controlsVisible ? 1 : 0, pointerEvents: controlsVisible ? "auto" : "none" }}
+          style={{
+            opacity: controlsVisible ? 1 : 0,
+            pointerEvents: controlsVisible ? "auto" : "none",
+          }}
         >
-          <div className="mx-auto mb-5 flex w-[720px] flex-col gap-2 rounded-2xl bg-white/85 px-5 py-3 backdrop-blur-xl" style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7" }}>
+          <div
+            className="mx-auto mb-5 flex w-[720px] flex-col gap-2 rounded-2xl bg-white/85 px-5 py-3 backdrop-blur-xl"
+            style={{ boxShadow: CARD_SHADOW, border: "1px solid #E8E4F7" }}
+          >
             {/* scrub bar */}
             <div
               className="group relative h-5 cursor-pointer"
@@ -1445,7 +1721,10 @@ export function FilmPlayer() {
               }}
             >
               <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#F4F1FF]">
-                <div className="h-full rounded-full bg-[#6D5EF7]" style={{ width: `${(t / TOTAL) * 100}%` }} />
+                <div
+                  className="h-full rounded-full bg-[#6D5EF7]"
+                  style={{ width: `${(t / TOTAL) * 100}%` }}
+                />
               </div>
               {SCENES.map((s) => (
                 <div
@@ -1470,7 +1749,10 @@ export function FilmPlayer() {
               >
                 {playing ? "Pause" : t >= TOTAL ? "Replay" : "Play"}
               </button>
-              <button onClick={() => seekTo(0)} className="text-[13px] font-medium text-[#5B6270] hover:text-[#2a2a33]">
+              <button
+                onClick={() => seekTo(0)}
+                className="text-[13px] font-medium text-[#5B6270] hover:text-[#2a2a33]"
+              >
                 Restart
               </button>
               <button
@@ -1485,7 +1767,10 @@ export function FilmPlayer() {
                 {muted ? "Unmute" : "Mute"}
               </button>
               <span className="text-[13px] font-medium text-[#5646D6]">{SCENES[scene].name}</span>
-              <span className="ml-auto font-mono text-[13px] text-[#5B6270]" style={{ fontFeatureSettings: "'tnum' 1" }}>
+              <span
+                className="ml-auto font-mono text-[13px] text-[#5B6270]"
+                style={{ fontFeatureSettings: "'tnum' 1" }}
+              >
                 {mm}:{ss} / 1:32
               </span>
             </div>

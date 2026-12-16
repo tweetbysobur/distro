@@ -40,7 +40,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }, [open]);
 
   const newButton = (
-    <Button className="w-full" render={<Link href="/dashboard/new" onClick={() => setOpen(false)} />}>
+    <Button
+      className="w-full"
+      render={<Link href="/dashboard/new" onClick={() => setOpen(false)} />}
+    >
       <Plus />
       New distribution
     </Button>
@@ -65,7 +68,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <DashboardNav />
           </nav>
           <div className="px-3 pt-3 pb-1">
-            <div className="[&>div]:items-stretch"><ConnectWalletButton size="sm" /></div>
+            <div className="[&>div]:items-stretch">
+              <ConnectWalletButton size="sm" />
+            </div>
           </div>
         </aside>
 
@@ -93,14 +98,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             {newButton}
             <DashboardNav onNavigate={() => setOpen(false)} />
             <div className="border-t border-border-soft pt-3">
-              <div className="[&>div]:items-stretch"><ConnectWalletButton size="sm" /></div>
+              <div className="[&>div]:items-stretch">
+                <ConnectWalletButton size="sm" />
+              </div>
             </div>
           </nav>
         </header>
 
         <div className="flex min-w-0 flex-1 flex-col md:h-full md:overflow-hidden md:rounded-2xl md:border md:border-border-soft md:bg-canvas">
           <NetworkBanner />
-          <main id="main" className="min-w-0 flex-1 bg-canvas px-4 py-5 sm:px-6 md:overflow-y-auto xl:px-7">
+          <main
+            id="main"
+            className="min-w-0 flex-1 bg-canvas px-4 py-5 sm:px-6 md:overflow-y-auto xl:px-7"
+          >
             <div className="mx-auto flex w-full max-w-[1100px] flex-col">{children}</div>
           </main>
         </div>

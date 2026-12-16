@@ -216,7 +216,9 @@
 
 .num {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 1;
 }
 
 /* Landing: a faint dot texture on the hero, and the brand field the product

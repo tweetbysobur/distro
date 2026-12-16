@@ -143,7 +143,7 @@ export function RecipientResults({
                       href={`${explorer}/tx/${r.txHash}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 num font-mono text-xs text-primary-text hover:underline"
+                      className="num inline-flex items-center gap-1 font-mono text-xs text-primary-text hover:underline"
                     >
                       {truncateAddress(r.txHash, 3)}
                       <ExternalLink className="size-3" />
@@ -170,20 +170,29 @@ export function RecipientResults({
 }
 
 function StatusCell({ status, reason }: { status: string; reason: string | null }) {
-  if (status === "paid") return <Status tone="success" className="text-xs">Paid</Status>;
+  if (status === "paid")
+    return (
+      <Status tone="success" className="text-xs">
+        Paid
+      </Status>
+    );
   if (status === "failed") {
     return (
       <Status tone="warning" className="text-xs">
         <span title={reason ?? ""}>
           Failed
           {reason ? (
-            <span className="ml-1 truncate text-muted-foreground">· 
-              {reason.split("(")[0].trim()}
+            <span className="ml-1 truncate text-muted-foreground">
+              ·{reason.split("(")[0].trim()}
             </span>
           ) : null}
         </span>
       </Status>
     );
   }
-  return <Status tone="idle" className="text-xs">Not sent</Status>;
+  return (
+    <Status tone="idle" className="text-xs">
+      Not sent
+    </Status>
+  );
 }

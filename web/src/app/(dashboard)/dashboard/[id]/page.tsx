@@ -124,160 +124,166 @@ export default async function DistributionDetailPage({
       />
 
       <div className="flex flex-col gap-5">
-      {/* Summary: every figure counted from the rows, none assumed */}
-      <Panel id="summary" flush className="overflow-hidden">
-        <dl className="grid grid-cols-2 gap-px bg-border-soft sm:grid-cols-4">
-          <Stat label="Paid" value={String(summary.paid)} tone="success" />
-          <Stat
-            label="Failed"
-            value={String(summary.failed)}
-            tone={summary.failed > 0 ? "warning" : "muted"}
-          />
-          <Stat label="Recipients" value={String(dist.recipientCount)} />
-          <Stat
-            label="Delivered"
-            value={formatAmountWithSymbol(summary.totalPaid, dist.tokenDecimals, dist.tokenSymbol)}
-          />
-        </dl>
-      </Panel>
+        {/* Summary: every figure counted from the rows, none assumed */}
+        <Panel id="summary" flush className="overflow-hidden">
+          <dl className="grid grid-cols-2 gap-px bg-border-soft sm:grid-cols-4">
+            <Stat label="Paid" value={String(summary.paid)} tone="success" />
+            <Stat
+              label="Failed"
+              value={String(summary.failed)}
+              tone={summary.failed > 0 ? "warning" : "muted"}
+            />
+            <Stat label="Recipients" value={String(dist.recipientCount)} />
+            <Stat
+              label="Delivered"
+              value={formatAmountWithSymbol(
+                summary.totalPaid,
+                dist.tokenDecimals,
+                dist.tokenSymbol,
+              )}
+            />
+          </dl>
+        </Panel>
 
-      {/* Scheduled distribution: escrowed and committed, but execution itself
+        {/* Scheduled distribution: escrowed and committed, but execution itself
           is a separate, later action, permissionless on the contract, only
           reachable from here today (see the module doc on
           ExecuteScheduledChunksPanel's sibling engine for the honest limit). */}
-      {dist.kind === "scheduled" &&
-      dist.escrowAddress &&
-      ["ready", "funded", "executing"].includes(dist.status) ? (
-        <Panel id="execution" title="Execution">
-          <ExecuteScheduledChunksPanel
-            distributionId={dist.id}
-            escrowAddress={dist.escrowAddress as `0x${string}`}
-            executeAfter={dist.executeAfter}
-            chunks={chunksByIndex.map(({ index, payload }) => ({ index, payload }))}
-          />
-        </Panel>
-      ) : null}
-
-      {/* Draft distributions: ready to execute immediately */}
-      {dist.status === "draft" ? (
-        <Panel id="execute" title="Execute">
-          {dist.kind === "immediate" ? (
-            <ExecutePanel
+        {dist.kind === "scheduled" &&
+        dist.escrowAddress &&
+        ["ready", "funded", "executing"].includes(dist.status) ? (
+          <Panel id="execution" title="Execution">
+            <ExecuteScheduledChunksPanel
               distributionId={dist.id}
-              token={{
-                ref: dist.tokenAddress as `0x${string}`,
-                address: isAddress(dist.tokenAddress) ? (dist.tokenAddress as Address) : undefined,
-                isNative: dist.tokenAddress === "0x0000000000000000000000000000000000000000",
-                symbol: dist.tokenSymbol,
-                decimals: dist.tokenDecimals,
-                distributable: true,
-              }}
-              recipients={recipients.map((r, idx) => ({
-                line: idx + 1,
-                address: r.address as Address,
-                amount: BigInt(r.amount),
-                amountInput: String(Number(BigInt(r.amount)) / Math.pow(10, dist.tokenDecimals)),
-              }))}
+              escrowAddress={dist.escrowAddress as `0x${string}`}
+              executeAfter={dist.executeAfter}
+              chunks={chunksByIndex.map(({ index, payload }) => ({ index, payload }))}
             />
-          ) : (
-            <div className="rounded-2xl border border-primary/20 bg-light-purple px-4 py-3 text-sm text-primary-text">
-              Scheduled distributions require fund() to be called from the create flow before
-              execution is available. Finish the creation process to fund and execute.
-            </div>
-          )}
-        </Panel>
-      ) : null}
+          </Panel>
+        ) : null}
 
-      {dist.kind === "immediate" && pendingBatches.length > 0 ? (
-        <Panel id="sync" title="Sync transaction">
-          <ReconcileTransactionPanel distributionId={dist.id} pendingBatches={pendingBatches} />
-        </Panel>
-      ) : null}
+        {/* Draft distributions: ready to execute immediately */}
+        {dist.status === "draft" ? (
+          <Panel id="execute" title="Execute">
+            {dist.kind === "immediate" ? (
+              <ExecutePanel
+                distributionId={dist.id}
+                token={{
+                  ref: dist.tokenAddress as `0x${string}`,
+                  address: isAddress(dist.tokenAddress)
+                    ? (dist.tokenAddress as Address)
+                    : undefined,
+                  isNative: dist.tokenAddress === "0x0000000000000000000000000000000000000000",
+                  symbol: dist.tokenSymbol,
+                  decimals: dist.tokenDecimals,
+                  distributable: true,
+                }}
+                recipients={recipients.map((r, idx) => ({
+                  line: idx + 1,
+                  address: r.address as Address,
+                  amount: BigInt(r.amount),
+                  amountInput: String(Number(BigInt(r.amount)) / Math.pow(10, dist.tokenDecimals)),
+                }))}
+              />
+            ) : (
+              <div className="rounded-2xl border border-primary/20 bg-light-purple px-4 py-3 text-sm text-primary-text">
+                Scheduled distributions require fund() to be called from the create flow before
+                execution is available. Finish the creation process to fund and execute.
+              </div>
+            )}
+          </Panel>
+        ) : null}
 
-      {/* Partial failure leads with the remedy, not the alarm. Two entirely
+        {dist.kind === "immediate" && pendingBatches.length > 0 ? (
+          <Panel id="sync" title="Sync transaction">
+            <ReconcileTransactionPanel distributionId={dist.id} pendingBatches={pendingBatches} />
+          </Panel>
+        ) : null}
+
+        {/* Partial failure leads with the remedy, not the alarm. Two entirely
           different remedies depending on kind: an immediate distribution's
           failed tokens never left the wallet (Multisend retry); a scheduled
           one's already left it into escrow at fund() time, so retrying must
           move the SAME escrowed funds via the contract's own `retry`, never
           re-pull from the wallet through Multisend. */}
-      {failedCount > 0 && dist.kind === "immediate" ? (
-        <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
-          <p className="font-medium text-warning">
-            {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
-          </p>
-          <p className="mt-1 mb-3 text-muted-foreground">
-            Those tokens never left your wallet, they&apos;re still yours. Retrying sends only the
-            failed subset; nobody gets paid twice.
-          </p>
-          {isAddress(dist.tokenAddress) ? (
-            <RetryPanel
+        {failedCount > 0 && dist.kind === "immediate" ? (
+          <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
+            <p className="font-medium text-warning">
+              {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
+            </p>
+            <p className="mt-1 mb-3 text-muted-foreground">
+              Those tokens never left your wallet, they&apos;re still yours. Retrying sends only the
+              failed subset; nobody gets paid twice.
+            </p>
+            {isAddress(dist.tokenAddress) ? (
+              <RetryPanel
+                distributionId={dist.id}
+                tokenAddress={dist.tokenAddress}
+                tokenDecimals={dist.tokenDecimals}
+                chainId={dist.chainId}
+                failed={recipients.filter((r) => r.status === "failed")}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
+        {failedCount > 0 && dist.kind === "scheduled" && dist.escrowAddress ? (
+          <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
+            <p className="font-medium text-warning">
+              {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
+            </p>
+            <p className="mt-1 mb-3 text-muted-foreground">
+              Those tokens are held in the escrow contract, not your wallet, retrying moves the same
+              escrowed funds; nobody gets paid twice.
+            </p>
+            <ScheduledRetryPanel
               distributionId={dist.id}
-              tokenAddress={dist.tokenAddress}
-              tokenDecimals={dist.tokenDecimals}
+              escrowAddress={dist.escrowAddress as `0x${string}`}
               chainId={dist.chainId}
-              failed={recipients.filter((r) => r.status === "failed")}
+              chunks={chunksByIndex
+                .map((c) => ({
+                  chunkIndex: c.index,
+                  payload: c.payload,
+                  recipients: c.rows.filter((r) => r.status === "failed"),
+                  positions: c.rows.filter((r) => r.status === "failed").map((r) => r.indexInBatch),
+                }))
+                .filter((c) => c.positions.length > 0)}
             />
-          ) : null}
-        </div>
-      ) : null}
+          </div>
+        ) : null}
 
-      {failedCount > 0 && dist.kind === "scheduled" && dist.escrowAddress ? (
-        <div className="rounded-2xl border border-warning/30 bg-warning-surface px-5 py-4 text-sm">
-          <p className="font-medium text-warning">
-            {failedCount} payment{failedCount === 1 ? "" : "s"} didn&apos;t go through.
-          </p>
-          <p className="mt-1 mb-3 text-muted-foreground">
-            Those tokens are held in the escrow contract, not your wallet, retrying moves the same
-            escrowed funds; nobody gets paid twice.
-          </p>
-          <ScheduledRetryPanel
-            distributionId={dist.id}
-            escrowAddress={dist.escrowAddress as `0x${string}`}
-            chainId={dist.chainId}
-            chunks={chunksByIndex
-              .map((c) => ({
-                chunkIndex: c.index,
-                payload: c.payload,
-                recipients: c.rows.filter((r) => r.status === "failed"),
-                positions: c.rows.filter((r) => r.status === "failed").map((r) => r.indexInBatch),
-              }))
-              .filter((c) => c.positions.length > 0)}
-          />
-        </div>
-      ) : null}
+        {/* Transactions — "verifiable onchain" as a link, not a claim */}
+        {txs.length > 0 ? (
+          <Panel id="txs" title={`Transaction${txs.length === 1 ? "" : "s"}`}>
+            <ul className="flex flex-col gap-2">
+              {txs.map((t) => (
+                <li key={t.batchIndex} className="flex items-center gap-2 text-sm">
+                  <span className="text-muted-foreground">Batch {t.batchIndex + 1}</span>
+                  {t.txHash && explorer ? (
+                    <a
+                      href={`${explorer}/tx/${t.txHash}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="num inline-flex items-center gap-1 font-mono text-xs text-primary-text hover:underline"
+                    >
+                      {truncateAddress(t.txHash)}
+                      <ExternalLink className="size-3" />
+                    </a>
+                  ) : (
+                    <span className="font-mono text-xs text-muted-foreground">not submitted</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        ) : null}
 
-      {/* Transactions — "verifiable onchain" as a link, not a claim */}
-      {txs.length > 0 ? (
-        <Panel id="txs" title={`Transaction${txs.length === 1 ? "" : "s"}`}>
-          <ul className="flex flex-col gap-2">
-            {txs.map((t) => (
-              <li key={t.batchIndex} className="flex items-center gap-2 text-sm">
-                <span className="text-muted-foreground">Batch {t.batchIndex + 1}</span>
-                {t.txHash && explorer ? (
-                  <a
-                    href={`${explorer}/tx/${t.txHash}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 num font-mono text-xs text-primary-text hover:underline"
-                  >
-                    {truncateAddress(t.txHash)}
-                    <ExternalLink className="size-3" />
-                  </a>
-                ) : (
-                  <span className="font-mono text-xs text-muted-foreground">not submitted</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      ) : null}
-
-      <RecipientResults
-        recipients={recipients}
-        decimals={dist.tokenDecimals}
-        symbol={dist.tokenSymbol}
-        explorer={explorer}
-      />
+        <RecipientResults
+          recipients={recipients}
+          decimals={dist.tokenDecimals}
+          symbol={dist.tokenSymbol}
+          explorer={explorer}
+        />
       </div>
     </>
   );

@@ -134,7 +134,7 @@ function HowItWorks() {
     <section id="how-it-works" className="scroll-mt-6 bg-background">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+          <h2 className="max-w-xl font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
             From a list of addresses to everyone paid
           </h2>
           <p className="max-w-sm text-charcoal-muted">
@@ -189,7 +189,7 @@ function Security() {
   return (
     <section id="security" className="scroll-mt-6 bg-light-purple">
       <div className="mx-auto w-full max-w-6xl px-6 py-28">
-        <h2 className="max-w-2xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+        <h2 className="max-w-2xl font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
           The guarantees live in the contracts
         </h2>
         <ul className="mt-14 grid gap-4 sm:grid-cols-3">
@@ -299,7 +299,7 @@ function ClosingBand() {
   return (
     <section className="hero-field text-primary-foreground">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-20 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="max-w-xl text-balance font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
+        <h2 className="max-w-xl font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em] text-balance">
           Send your first distribution
         </h2>
         <ConnectWalletButton
@@ -312,7 +312,10 @@ function ClosingBand() {
   );
 }
 
-const FOOTER_COLUMNS: { heading: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+const FOOTER_COLUMNS: {
+  heading: string;
+  links: { label: string; href: string; external?: boolean }[];
+}[] = [
   {
     heading: "Product",
     links: [

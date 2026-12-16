@@ -319,8 +319,8 @@ export function ExecutePanel({
             <p>{error}</p>
             {paid > 0 ? (
               <p className="mt-1 text-muted-foreground">
-                {paid} recipient{paid === 1 ? " was" : "s were"} already paid, those payments
-                stand. The rest were not sent.
+                {paid} recipient{paid === 1 ? " was" : "s were"} already paid, those payments stand.
+                The rest were not sent.
               </p>
             ) : null}
           </div>
