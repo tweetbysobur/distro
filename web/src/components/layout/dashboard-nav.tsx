@@ -35,7 +35,7 @@ export function DashboardNav({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm transition-colors",
+                "flex min-h-10 items-center gap-3 rounded-2xl px-3 text-sm transition-colors",
                 active
                   ? "bg-light-purple font-medium text-primary-text"
                   : "text-charcoal-muted hover:bg-light-purple/60 hover:text-foreground",

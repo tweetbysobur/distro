@@ -143,7 +143,7 @@ export function ExecuteScheduledChunksPanel({
   if (tooEarly !== null) {
     const { local, utc } = formatScheduleForDisplay(tooEarly);
     return (
-      <div className="flex items-start gap-2 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
+      <div className="flex items-start gap-2 rounded-2xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
         <Clock className="mt-0.5 size-4 shrink-0" />
         <span>
           Not executable yet, scheduled for {local} ({utc}). Anyone can trigger it once that time
@@ -175,7 +175,7 @@ export function ExecuteScheduledChunksPanel({
           ) : null}
         </div>
       ) : (
-        <div className="flex items-center gap-2 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
+        <div className="flex items-center gap-2 rounded-2xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
           <Loader2 className="size-4 shrink-0 animate-spin" />
           <span>{status}</span>
         </div>
@@ -214,7 +214,7 @@ export function ExecuteScheduledChunksPanel({
       ) : null}
 
       {error ? (
-        <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-2 rounded-2xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>{error}</span>
         </div>

@@ -108,7 +108,7 @@ export default async function DistributionDetailPage({
             {dist.status === "draft" ? (
               <Link
                 href={`/dashboard/new?template=${dist.id}`}
-                className="inline-flex min-h-9 items-center rounded-xl bg-white/15 px-3 text-sm font-medium text-white hover:bg-white/25"
+                className="inline-flex min-h-9 items-center rounded-2xl bg-white/15 px-3 text-sm font-medium text-white hover:bg-white/25"
               >
                 Duplicate as template
               </Link>
@@ -116,7 +116,7 @@ export default async function DistributionDetailPage({
             {dist.status === "failed" && summary.paid === 0 ? (
               <ResetDistributionButton distributionId={dist.id} />
             ) : null}
-            <span className="rounded-xl bg-white px-3 py-1.5 text-foreground">
+            <span className="rounded-2xl bg-white px-3 py-1.5 text-foreground">
               <StatusBadge status={dist.status} count={failedCount} />
             </span>
           </div>
@@ -180,7 +180,7 @@ export default async function DistributionDetailPage({
               }))}
             />
           ) : (
-            <div className="rounded-xl border border-primary/20 bg-light-purple px-4 py-3 text-sm text-primary-text">
+            <div className="rounded-2xl border border-primary/20 bg-light-purple px-4 py-3 text-sm text-primary-text">
               Scheduled distributions require fund() to be called from the create flow before
               execution is available. Finish the creation process to fund and execute.
             </div>

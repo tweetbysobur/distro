@@ -87,7 +87,7 @@ export function RecipientResults({
       flush
       action={
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <div className="flex overflow-hidden rounded-xl border border-border">
+          <div className="flex overflow-hidden rounded-2xl border border-border">
             {(["all", "paid", "failed"] as Filter[]).map((f) => (
               <button
                 key={f}
@@ -106,7 +106,7 @@ export function RecipientResults({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search address"
-            className="h-8 w-44 rounded-xl border border-border bg-background px-2.5 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-8 w-44 rounded-2xl border border-border bg-background px-2.5 font-mono text-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
           <Button variant="secondary" size="sm" onClick={exportCsv}>
             <Download />
@@ -177,7 +177,7 @@ function StatusCell({ status, reason }: { status: string; reason: string | null 
         <span title={reason ?? ""}>
           Failed
           {reason ? (
-            <span className="ml-1 truncate text-muted-foreground">
+            <span className="ml-1 truncate text-muted-foreground">· 
               {reason.split("(")[0].trim()}
             </span>
           ) : null}

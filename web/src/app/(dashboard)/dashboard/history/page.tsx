@@ -71,7 +71,7 @@ export default async function HistoryPage({
             key={f.value}
             href={f.value === "all" ? "/dashboard/history" : `/dashboard/history?group=${f.value}`}
             aria-current={group === f.value ? "page" : undefined}
-            className={`rounded-xl border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+            className={`rounded-2xl border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
               group === f.value
                 ? "border-primary/30 bg-light-purple text-primary-text"
                 : "border-border bg-background text-charcoal-muted hover:text-foreground"

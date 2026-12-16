@@ -165,7 +165,7 @@ export function ScheduledExecutePanel({
 
   if (!deployed) {
     return (
-      <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning">
+      <div className="flex items-start gap-2 rounded-2xl border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning">
         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
         <span>
           The escrow contract isn&apos;t deployed on this network yet, so a scheduled distribution
@@ -188,7 +188,7 @@ export function ScheduledExecutePanel({
       ) : null}
 
       {running ? (
-        <div className="flex items-center gap-2 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
+        <div className="flex items-center gap-2 rounded-2xl border border-info/30 bg-info-surface px-4 py-3 text-sm text-info">
           <Loader2 className="size-4 shrink-0 animate-spin" />
           <span>{status}</span>
         </div>
@@ -216,14 +216,14 @@ export function ScheduledExecutePanel({
       ) : null}
 
       {error ? (
-        <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-2 rounded-2xl border border-destructive/30 bg-destructive-surface px-4 py-3 text-sm text-destructive">
           <X className="mt-0.5 size-4 shrink-0" />
           <span>{error}</span>
         </div>
       ) : null}
 
       {done ? (
-        <div className="rounded-xl border border-success/30 bg-success-surface px-4 py-3 text-sm text-success">
+        <div className="rounded-2xl border border-success/30 bg-success-surface px-4 py-3 text-sm text-success">
           <strong>Escrowed and scheduled.</strong> Anyone can trigger execution once the scheduled
           time arrives, you don&apos;t need to be online.
         </div>

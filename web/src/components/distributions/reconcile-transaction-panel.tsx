@@ -76,7 +76,7 @@ export function ReconcileTransactionPanel({
   }
 
   return (
-    <div className="mb-8 rounded-xl border border-info/30 bg-info-surface px-4 py-3 text-sm">
+    <div className="mb-8 rounded-2xl border border-info/30 bg-info-surface px-4 py-3 text-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <label htmlFor="reconcile-tx" className="mb-1 block text-xs text-muted-foreground">
@@ -87,7 +87,7 @@ export function ReconcileTransactionPanel({
             value={txHash}
             onChange={(event) => setTxHash(event.target.value)}
             placeholder="0x..."
-            className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm outline-none focus:border-info"
+            className="h-10 w-full rounded-2xl border border-border bg-background px-3 font-mono text-sm outline-none focus:border-info"
           />
         </div>
         <div className="w-28">
@@ -99,7 +99,7 @@ export function ReconcileTransactionPanel({
             value={batchIndex}
             onChange={(event) => setBatchIndex(event.target.value)}
             inputMode="numeric"
-            className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm outline-none focus:border-info"
+            className="h-10 w-full rounded-2xl border border-border bg-background px-3 font-mono text-sm outline-none focus:border-info"
           />
         </div>
         <Button onClick={reconcile} disabled={status === "syncing" || txHash.trim() === ""}>

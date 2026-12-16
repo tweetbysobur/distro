@@ -34,7 +34,7 @@ export function ProductFrame() {
               <DistroMark className="size-4" />
               <span className="text-sm font-semibold text-foreground">Distro</span>
             </div>
-            <div className="flex h-9 items-center justify-center gap-1.5 rounded-xl bg-primary text-xs font-medium text-primary-foreground">
+            <div className="flex h-9 items-center justify-center gap-1.5 rounded-2xl bg-primary text-xs font-medium text-primary-foreground">
               <Plus className="size-3.5" />
               New distribution
             </div>
@@ -42,7 +42,7 @@ export function ProductFrame() {
               {nav.map((n) => (
                 <li
                   key={n.label}
-                  className={`flex h-9 items-center gap-2.5 rounded-xl px-2.5 text-xs ${
+                  className={`flex h-9 items-center gap-2.5 rounded-2xl px-2.5 text-xs ${
                     n.active ? "bg-light-purple font-medium text-primary-text" : "text-charcoal-muted"
                   }`}
                 >

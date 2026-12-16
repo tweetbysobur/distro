@@ -78,7 +78,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-nav"
-              className="inline-flex size-10 items-center justify-center rounded-xl text-charcoal-muted hover:bg-light-purple hover:text-foreground"
+              className="inline-flex size-10 items-center justify-center rounded-2xl text-charcoal-muted hover:bg-light-purple hover:text-foreground"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
               <span className="sr-only">{open ? "Close navigation" : "Open navigation"}</span>

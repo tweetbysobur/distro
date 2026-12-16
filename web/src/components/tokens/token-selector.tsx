@@ -98,13 +98,13 @@ export function TokenSelector({
             setSelectedRef(v === "" ? undefined : (v as TokenRef));
           }}
           placeholder="0x…"
-          className="h-9 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-9 w-full rounded-2xl border border-border bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
       </div>
 
       {/* Resolution state */}
       {selectedRef ? (
-        <div className="rounded-xl border border-border px-4 py-3 text-sm">
+        <div className="rounded-2xl border border-border px-4 py-3 text-sm">
           {isLoading ? (
             <span className="flex items-center gap-2 text-muted-foreground">
               <Loader2 className="size-4 animate-spin" />
@@ -179,7 +179,7 @@ function TokenRow({
       onClick={onSelect}
       aria-pressed={selected}
       className={cn(
-        "flex items-center justify-between gap-4 rounded-xl border px-3 py-2 text-left text-sm transition-colors",
+        "flex items-center justify-between gap-4 rounded-2xl border px-3 py-2 text-left text-sm transition-colors",
         selected ? "border-ring bg-muted" : "border-border hover:bg-muted/50",
         !distributable && "opacity-60",
       )}
