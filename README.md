@@ -96,7 +96,7 @@ A centred hero: a serif headline, "Pay hundreds of wallets in one transaction", 
 
 - **How it works.** Four lavender cards: add recipients, choose a token, review, approve. Each ends in a small document row of real facts.
 - **The guarantees.** Three purple cards: non-custodial, one failure stays one failure, a public record. A white contracts card lists both live addresses in full, links the Monad explorer and marks them unaudited.
-- **FAQ.** Six short answers in a lavender card.
+- **FAQ.** Six questions with their answers in plain view, two columns, no accordion.
 - **Closing band.** A flat full-width purple band: one headline, one button.
 - **Footer.** Four columns (brand and live status, product, contracts, resources) and a bottom bar with the licence and chain id.
 

@@ -278,26 +278,18 @@ const FAQ = [
 function Faq() {
   return (
     <section id="faq" className="scroll-mt-6 bg-background">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-28 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mx-auto w-full max-w-6xl px-6 py-28">
         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]">
           Questions
         </h2>
-        <div className="rounded-2xl border border-primary/15 bg-lavender/60 px-6">
+        <dl className="mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2">
           {FAQ.map((it) => (
-            <details key={it.q} className="group border-b border-primary/10 py-5 last:border-b-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
-                {it.q}
-                <span
-                  aria-hidden
-                  className="text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-xl text-sm text-charcoal-muted">{it.a}</p>
-            </details>
+            <div key={it.q} className="border-t border-primary/20 pt-5">
+              <dt className="text-base font-semibold tracking-tight">{it.q}</dt>
+              <dd className="mt-2 max-w-md text-sm text-charcoal-muted">{it.a}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
