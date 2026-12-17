@@ -21,7 +21,7 @@ contracts/
 
 ```bash
 forge install --no-git foundry-rs/forge-std
-forge install --no-git OpenZeppelin/openzeppelin-contracts
+forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.4.0
 ```
 
 ## Commands
