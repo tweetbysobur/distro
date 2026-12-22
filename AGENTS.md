@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Working context for Codex in this repo.
+Working context for coding agents in this repo.
 
 ## What this project is
 
@@ -12,7 +12,7 @@ Distro is explicitly **not a custodian** — with one deliberate, narrow excepti
 
 ## Stack & conventions
 
-- **Contracts**: Solidity + Foundry in `contracts/`. Tests in `contracts/test/`, one test file per contract. Run `forge test` before considering contract work done. Build on OpenZeppelin rather than reimplementing primitives.
+- **Contracts**: Solidity + Foundry in `contracts/`. Tests in `contracts/test/`, one test file per contract. Run the tests for the contract you changed while working, then `forge test` once before calling contract work done. Build on OpenZeppelin rather than reimplementing primitives.
 - **Frontend**: Next.js 15 (App Router) + TypeScript + Tailwind + shadcn/ui in `web/`. wagmi/viem for chain interaction.
 - **Auth**: SIWE (Sign-In With Ethereum) → stateless JWT session cookie. Not RainbowKit, not Para. See `web/src/lib/auth/`.
 - **Backend**: Next.js route handlers (`web/src/app/api/`) + Neon Postgres. Migrations in `database/migrations/`.
@@ -34,6 +34,8 @@ Distro is explicitly **not a custodian** — with one deliberate, narrow excepti
 
 ## Ground rules
 
+- In `web/`, run the tests for what you changed, once. At the end, run typecheck, lint, test and build once. Check as much as you need for contracts, migrations, auth and anything that moves funds.
+- Do what was asked. List other work worth doing at the end and leave it alone.
 - Don't invent product scope beyond [docs/PRD.md](docs/PRD.md) / [docs/FEATURES.md](docs/FEATURES.md) — flag gaps instead of guessing.
 - Contract changes are high-stakes: no upgrades to deployed/mainnet contracts without explicit confirmation.
 - A contract that holds funds between transactions (the escrow contract above) does not reach mainnet without an external audit — no exceptions. `Multisend`/`MultisendNative` are stateless and non-custodial by construction (tokens move sender → recipient in one call; contract balance is always zero), which is the specific, narrow reason they were deployed via a bare EOA under an explicit, reasoned exception rather than waiting on a Safe multisig — see `web/src/config/contracts.ts` for the reasoning in full. That exception does not extend to the escrow contract.
